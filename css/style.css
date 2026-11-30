@@ -664,3 +664,5 @@ input[type=range] { width: 100%; accent-color: var(--red); height: 24px; }
 }
 .card__media img { position: absolute; inset: 18px; width: calc(100% - 36px); height: calc(100% - 36px); }
 @media (max-width: 640px) { .card__media img { inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); } }
+.footer__contact a.footer__addr { font-family: var(--font-body); font-size: 14px; font-weight: 400; color: #a9a9b2; }
+.footer__contact a.footer__addr:hover { color: #fff; }
