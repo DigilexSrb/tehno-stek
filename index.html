@@ -209,12 +209,12 @@
   <div class="container header__in">
     <button class="icon-btn header__burger" id="burger" aria-label="Meni"><svg><use href="#i-menu"/></svg></button>
 
-    <a href="#" class="brand" aria-label="Tehno Štek — početna">
+    <a href="index.html" class="brand" aria-label="Tehno Štek — početna">
       <img src="assets/img/wordmark.png" alt="Tehno Štek" width="320" height="45">
       <span class="brand__tag">Elektronika &amp; bela tehnika</span>
     </a>
 
-    <form class="search" id="search" role="search" onsubmit="return false">
+    <form class="search" id="search" role="search" action="kategorija.html">
       <select class="search__cat" aria-label="Kategorija">
         <option>Sve kategorije</option>
         <option>Bela tehnika</option>
@@ -223,7 +223,7 @@
         <option>Klima i grejanje</option>
         <option>Mali kućni aparati</option>
       </select>
-      <input type="search" id="searchInput" placeholder="Šta tražite danas? npr. veš mašina 8 kg" autocomplete="off">
+      <input type="search" id="searchInput" name="q" placeholder="Šta tražite danas? npr. veš mašina 8 kg" autocomplete="off">
       <button class="search__btn" aria-label="Pretraga"><svg><use href="#i-search"/></svg></button>
       <div class="search__drop" id="searchDrop"></div>
     </form>
@@ -245,27 +245,7 @@
       <div class="nav__all">
         <button class="nav__allbtn" id="megaBtn"><svg><use href="#i-menu"/></svg> Sve kategorije</button>
         <div class="mega" id="mega">
-          <div class="mega__col">
-            <h4><svg class="art art--xs"><use href="#art-washer"/></svg> Bela tehnika</h4>
-            <a href="#">Veš mašine</a><a href="#">Mašine za sušenje veša</a><a href="#">Frižideri</a><a href="#">Zamrzivači</a><a href="#">Šporeti</a><a href="#">Sudomašine</a>
-          </div>
-          <div class="mega__col">
-            <h4><svg class="art art--xs"><use href="#art-hood"/></svg> Ugradna tehnika</h4>
-            <a href="#">Ugradne rerne</a><a href="#">Ugradne ploče</a><a href="#">Aspiratori</a><a href="#">Ugradni frižideri</a><a href="#">Ugradne sudomašine</a><a href="#">Ugradni setovi</a>
-          </div>
-          <div class="mega__col">
-            <h4><svg class="art art--xs"><use href="#art-tv"/></svg> TV i audio</h4>
-            <a href="#">Televizori</a><a href="#">OLED i QLED</a><a href="#">Soundbar</a><a href="#">Zvučnici</a><a href="#">Nosači za TV</a>
-          </div>
-          <div class="mega__col">
-            <h4><svg class="art art--xs"><use href="#art-ac"/></svg> Klima i grejanje</h4>
-            <a href="#">Inverter klime</a><a href="#">Mobilne klime</a><a href="#">Radijatori</a><a href="#">Grejalice</a><a href="#">Bojleri</a>
-          </div>
-          <div class="mega__col">
-            <h4><svg class="art art--xs"><use href="#art-blender"/></svg> Mali kućni aparati</h4>
-            <a href="#">Aparati za kafu</a><a href="#">Mikrotalasne</a><a href="#">Usisivači</a><a href="#">Blenderi i mikseri</a><a href="#">Friteze na vruć vazduh</a>
-          </div>
-          <a href="#" class="mega__promo">
+          <a href="kategorija.html?k=ugradna" class="mega__promo">
             <span class="eyebrow">Ugradni set</span>
             <strong>Rerna + ploča + napa</strong>
             <span>za kompletnu kuhinju</span>
@@ -274,16 +254,16 @@
         </div>
       </div>
       <ul class="nav__links">
-        <li><a href="#">Bela tehnika</a></li>
-        <li><a href="#">Ugradna tehnika</a></li>
-        <li><a href="#">TV i audio</a></li>
-        <li><a href="#">Klima i grejanje</a></li>
-        <li><a href="#">Mali kućni aparati</a></li>
-        <li><a href="#">Brendovi</a></li>
+        <li><a href="kategorija.html?k=bela">Bela tehnika</a></li>
+        <li><a href="kategorija.html?k=ugradna">Ugradna tehnika</a></li>
+        <li><a href="kategorija.html?k=tvaudio">TV i audio</a></li>
+        <li><a href="kategorija.html?k=klimagrejanje">Klima i grejanje</a></li>
+        <li><a href="kategorija.html?k=malikucni">Mali kućni aparati</a></li>
+        <li><a href="index.html#brendovi">Brendovi</a></li>
       </ul>
       <div class="nav__right">
-        <a href="#stek" class="nav__hot"><svg><use href="#i-bolt"/></svg> Dnevni štek</a>
-        <a href="#" class="nav__sale">Akcije %</a>
+        <a href="index.html#stek" class="nav__hot"><svg><use href="#i-bolt"/></svg> Dnevni štek</a>
+        <a href="kategorija.html?promo=1" class="nav__sale">Akcije %</a>
       </div>
     </div>
   </nav>
@@ -296,14 +276,14 @@
     <button class="icon-btn" data-close aria-label="Zatvori"><svg><use href="#i-close"/></svg></button>
   </div>
   <div class="drawer__body mnav">
-    <a href="#">Bela tehnika <svg><use href="#i-chev"/></svg></a>
-    <a href="#">Ugradna tehnika <svg><use href="#i-chev"/></svg></a>
-    <a href="#">TV i audio <svg><use href="#i-chev"/></svg></a>
-    <a href="#">Klima i grejanje <svg><use href="#i-chev"/></svg></a>
-    <a href="#">Mali kućni aparati <svg><use href="#i-chev"/></svg></a>
-    <a href="#">Brendovi <svg><use href="#i-chev"/></svg></a>
-    <a href="#stek" class="mnav__hot">Dnevni štek <svg><use href="#i-chev"/></svg></a>
-    <a href="#" class="mnav__sale">Akcije % <svg><use href="#i-chev"/></svg></a>
+    <a href="kategorija.html?k=bela">Bela tehnika <svg><use href="#i-chev"/></svg></a>
+    <a href="kategorija.html?k=ugradna">Ugradna tehnika <svg><use href="#i-chev"/></svg></a>
+    <a href="kategorija.html?k=tvaudio">TV i audio <svg><use href="#i-chev"/></svg></a>
+    <a href="kategorija.html?k=klimagrejanje">Klima i grejanje <svg><use href="#i-chev"/></svg></a>
+    <a href="kategorija.html?k=malikucni">Mali kućni aparati <svg><use href="#i-chev"/></svg></a>
+    <a href="index.html#brendovi">Brendovi <svg><use href="#i-chev"/></svg></a>
+    <a href="index.html#stek" class="mnav__hot">Dnevni štek <svg><use href="#i-chev"/></svg></a>
+    <a href="kategorija.html?promo=1" class="mnav__sale">Akcije % <svg><use href="#i-chev"/></svg></a>
     <hr>
     <a href="#">Prijava / Registracija</a>
     <a href="#">Praćenje porudžbine</a>
@@ -322,8 +302,8 @@
           <h1>Veš mašine<br><span class="red">za svaki dom.</span></h1>
           <p>Pranje, sušenje i kombinovani modeli vodećih brendova — Bosch, Electrolux, Beko, Gorenje i drugi.</p>
           <div class="slide__cta">
-            <a href="#" class="btn btn--red">Pogledaj ponudu</a>
-            <a href="#" class="btn btn--ghost-light">Sve akcije</a>
+            <a href="kategorija.html?k=ves" class="btn btn--red">Pogledaj veš mašine</a>
+            <a href="kategorija.html?k=bela" class="btn btn--ghost-light">Bela tehnika</a>
           </div>
         </div>
         <div class="slide__art">
@@ -338,8 +318,8 @@
           <h1>Gledaj veće.<br><span class="red">Do 85 inča.</span></h1>
           <p>4K, QLED i Mini LED televizori od 43" do 85" — Samsung, LG, Philips, TCL, Tesla i drugi.</p>
           <div class="slide__cta">
-            <a href="#" class="btn btn--red">Izaberi televizor</a>
-            <a href="#" class="btn btn--ghost-light">Uporedi modele</a>
+            <a href="kategorija.html?k=tv" class="btn btn--red">Izaberi televizor</a>
+            <a href="kategorija.html?k=audio" class="btn btn--ghost-light">Audio i soundbar</a>
           </div>
         </div>
         <div class="slide__art">
@@ -354,8 +334,8 @@
           <h1>Kompletiraj<br><span class="red">svoju kuhinju.</span></h1>
           <p>Ugradne rerne, ploče i aspiratori vodećih brendova za kompletnu kuhinju.</p>
           <div class="slide__cta">
-            <a href="#" class="btn btn--red">Složi svoj set</a>
-            <a href="#" class="btn btn--ghost-light">Saznaj više</a>
+            <a href="kategorija.html?k=ugradna" class="btn btn--red">Ugradna tehnika</a>
+            <a href="kategorija.html?k=ugradna&amp;g=Ugradne+rerne" class="btn btn--ghost-light">Ugradne rerne</a>
           </div>
         </div>
         <div class="slide__art">
@@ -372,7 +352,7 @@
     </div>
 
     <div class="hero__side">
-      <a href="#" class="promo promo--light">
+      <a href="kategorija.html?k=frizideri" class="promo promo--light">
         <div>
           <span class="eyebrow">Frižideri i zamrzivači</span>
           <strong>Kombinovani,<br>NoFrost i<br>vertikalni</strong>
@@ -380,7 +360,7 @@
         </div>
         <div class="promo__photo" data-photo="8690842603549|frizideri"></div>
       </a>
-      <a href="#" class="promo promo--red">
+      <a href="kategorija.html?k=grejanje" class="promo promo--red">
         <div>
           <span class="eyebrow eyebrow--light">Sezona grejanja</span>
           <strong>Radijatori<br>i grejalice</strong>
@@ -403,7 +383,7 @@
   <section class="section container">
     <div class="sec-head">
       <h2>Kupuj po kategoriji</h2>
-      <a href="#" class="sec-head__more">Sve kategorije <svg><use href="#i-chev"/></svg></a>
+      <a href="kategorija.html" class="sec-head__more">Svi proizvodi <svg><use href="#i-chev"/></svg></a>
     </div>
     <div class="cats" id="cats"></div>
   </section>
@@ -424,7 +404,7 @@
       <div class="stek__card" id="dealCard">
         <div class="stek__img">
           <svg class="hexbg" viewBox="0 0 100 100"><use href="#i-hex"/></svg>
-          <img id="dealImg" alt="" loading="lazy">
+          <a id="dealImgLink" class="stek__imglink" href="#"><img id="dealImg" alt="" loading="lazy"></a>
         </div>
         <div class="stek__info">
           <span class="brandname" id="dealBrand"></span>
@@ -457,6 +437,7 @@
       </div>
     </div>
     <div class="grid" id="gridFeatured"></div>
+    <div class="sec-foot"><a href="kategorija.html?k=ves" class="btn btn--ghost" id="tabMore">Pogledaj sve u kategoriji</a></div>
   </section>
 
   <!-- ========== VODIČ / FINDER ========== -->
@@ -510,7 +491,7 @@
 
   <!-- ========== PROMO BANERI ========== -->
   <section class="section container banners">
-    <a href="#" class="banner banner--dark">
+    <a href="kategorija.html?k=ugradna" class="banner banner--dark">
       <div>
         <span class="eyebrow eyebrow--light">Ugradni setovi</span>
         <h3>Rerna + ploča + aspirator</h3>
@@ -523,7 +504,7 @@
         <div data-photo="7332543484140|ugradna"></div>
       </div>
     </a>
-    <a href="#" class="banner banner--soft">
+    <a href="kategorija.html?k=mali" class="banner banner--soft">
       <div>
         <span class="eyebrow">Mali kućni aparati</span>
         <h3>Jutro počinje kafom</h3>
@@ -578,7 +559,7 @@
 
   <!-- ========== BRENDOVI ========== -->
   <section class="section container">
-    <div class="sec-head"><h2>Brendovi u ponudi</h2></div>
+    <div class="sec-head"><h2 id="brendovi">Brendovi u ponudi</h2></div>
     <div class="brands" id="brands"></div>
   </section>
 
@@ -705,5 +686,6 @@
 
 <script src="data/products.js"></script>
 <script src="js/main.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>

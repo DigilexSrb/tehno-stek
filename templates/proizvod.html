@@ -1,0 +1,100 @@
+<!-- title: Proizvod | Tehno Štek -->
+<!-- scripts: js/product.js -->
+<main class="container prodpage">
+  <nav class="crumbs" id="crumbs" aria-label="Putanja"></nav>
+
+  <div class="pd" id="pd">
+    <div class="pd__gallery">
+      <div class="pd__main" id="pdMain">
+        <img id="pdImg" alt="">
+        <button class="pd__nav pd__nav--prev" id="pdPrev" aria-label="Prethodna slika"><svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>
+        <button class="pd__nav pd__nav--next" id="pdNext" aria-label="Sledeća slika"><svg><use href="#i-chev"/></svg></button>
+        <button class="pd__zoom" id="pdZoom" aria-label="Uvećaj sliku"><svg><use href="#i-search"/></svg></button>
+        <span class="pd__counter" id="pdCounter"></span>
+      </div>
+      <div class="pd__thumbs" id="pdThumbs"></div>
+    </div>
+
+    <div class="pd__info">
+      <div class="pd__brandrow">
+        <a class="pd__brand" id="pdBrand" href="#"></a>
+        <span id="pdEnergy"></span>
+      </div>
+      <h1 class="pd__name" id="pdName"></h1>
+      <p class="pd__sub" id="pdSub" hidden></p>
+      <div class="pd__meta" id="pdMeta"></div>
+
+      <ul class="pd__keys" id="pdKeys"></ul>
+      <a href="#pdTabs" class="pd__speclink" id="pdSpecsLink">Sve karakteristike <svg><use href="#i-chev"/></svg></a>
+
+      <div class="pd__buybox" id="pdBuy">
+        <div class="pd__price">
+          <b><span id="pdPrice"></span> <i>RSD</i></b>
+          <small>Cena sa PDV-om</small>
+        </div>
+        <span class="avail" id="pdStock"></span>
+        <div class="pd__actions">
+          <div class="pd__qty">
+            <button type="button" data-step="-1" aria-label="Manje">−</button>
+            <input type="number" id="pdQty" value="1" min="1" max="10" aria-label="Količina">
+            <button type="button" data-step="1" aria-label="Više">+</button>
+          </div>
+          <button class="btn btn--red pd__add" data-pd-add data-qty-from="#pdQty"><svg><use href="#i-cart"/></svg> Dodaj u korpu</button>
+        </div>
+        <div class="pd__tools">
+          <button class="pd__tool" id="pdWish"><svg><use href="#i-heart"/></svg> Lista želja</button>
+          <button class="pd__tool" id="pdCmp"><svg><use href="#i-compare"/></svg> Uporedi</button>
+        </div>
+        <button class="pd__label" id="pdLabel" hidden></button>
+      </div>
+
+      <div class="pd__store">
+        <svg><use href="#i-pin"/></svg>
+        <div>
+          <b>Prodavnica u Nišu</b>
+          <span>Bulevar Svetog Cara Konstantina 1, 18000 Niš</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pd-missing" id="pdMissing" hidden>
+    <h1>Proizvod nije pronađen</h1>
+    <p>Možda više nije u ponudi. Pogledajte slične proizvode u kategorijama.</p>
+    <a href="index.html" class="btn btn--red">Nazad na početnu</a>
+  </div>
+
+  <section class="pd-tabs" id="pdTabs">
+    <div class="pd-tabs__bar" role="tablist">
+      <button class="pd-tab is-active" data-tab="tabDesc" role="tab">Opis</button>
+      <button class="pd-tab" data-tab="tabSpecs" role="tab">Specifikacija</button>
+      <button class="pd-tab" data-tab="tabDecl" role="tab">Deklaracija</button>
+    </div>
+    <div class="pd-panel" id="tabDesc"><p class="muted">Učitavanje…</p></div>
+    <div class="pd-panel" id="tabSpecs" hidden></div>
+    <div class="pd-panel" id="tabDecl" hidden></div>
+  </section>
+
+  <section class="section" id="related">
+    <div class="sec-head">
+      <h2>Slični proizvodi</h2>
+      <div class="sec-head__ctrl">
+        <a href="#" class="sec-head__more" id="relatedMore">Pogledaj sve <svg><use href="#i-chev"/></svg></a>
+        <button class="round-btn" data-scroll="-1" data-target="rowRelated" aria-label="Nazad"><svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>
+        <button class="round-btn" data-scroll="1" data-target="rowRelated" aria-label="Napred"><svg><use href="#i-chev"/></svg></button>
+      </div>
+    </div>
+    <div class="row-scroll" id="rowRelated"></div>
+  </section>
+</main>
+
+<div class="pd-sticky" id="pdSticky">
+  <img id="stickyImg" alt="">
+  <div><span id="stickyName"></span><b id="stickyPrice"></b></div>
+  <button class="btn btn--red" data-pd-add><svg><use href="#i-cart"/></svg> U korpu</button>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="icon-btn lightbox__close" data-lb-close aria-label="Zatvori"><svg><use href="#i-close"/></svg></button>
+  <img id="lbImg" alt="">
+</div>

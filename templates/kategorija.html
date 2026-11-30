@@ -1,0 +1,57 @@
+<!-- title: Kategorija | Tehno Štek -->
+<!-- scripts: js/category.js -->
+<main class="container catpage">
+  <nav class="crumbs" id="crumbs" aria-label="Putanja"></nav>
+
+  <header class="cat-head">
+    <h1 id="catTitle">Kategorija</h1>
+    <span class="cat-head__count" id="catCount"></span>
+  </header>
+
+  <div class="subcats" id="subcats" hidden></div>
+
+  <div class="cat-layout">
+    <aside class="filters" id="filters" aria-label="Filteri">
+      <div class="filters__head">
+        <h3>Filteri</h3>
+        <button class="icon-btn" data-close-filters aria-label="Zatvori filtere"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="filters__body" id="filterBody"></div>
+      <div class="filters__foot">
+        <button class="btn btn--ghost" data-reset>Poništi</button>
+        <button class="btn btn--red" id="applyFilters" data-close-filters>Prikaži proizvode</button>
+      </div>
+    </aside>
+
+    <section class="cat-main">
+      <div class="toolbar">
+        <button class="btn btn--dark btn--sm toolbar__filters" id="filtersOpen"><svg><use href="#i-menu"/></svg> Filteri <span id="filtersCount"></span></button>
+        <span class="toolbar__count" id="resultCount"></span>
+        <label class="toolbar__sort">
+          <span>Sortiraj:</span>
+          <select id="sort">
+            <option value="pop">Preporučeno</option>
+            <option value="asc">Cena: najniža prvo</option>
+            <option value="desc">Cena: najviša prvo</option>
+            <option value="name">Naziv A–Z</option>
+          </select>
+        </label>
+      </div>
+      <div class="achips" id="activeChips"></div>
+
+      <div class="grid grid--3" id="catGrid"></div>
+
+      <div class="cat-empty" id="catEmpty" hidden>
+        <svg class="art"><use href="#art-washer"/></svg>
+        <h3>Nema proizvoda za izabrane filtere</h3>
+        <p>Probajte da uklonite neki filter ili proširite raspon cene.</p>
+        <button class="btn btn--dark" data-reset>Poništi filtere</button>
+      </div>
+
+      <div class="load-more" id="loadMoreWrap" hidden>
+        <small id="loadInfo"></small>
+        <button class="btn btn--ghost" id="loadMore">Prikaži još proizvoda</button>
+      </div>
+    </section>
+  </div>
+</main>

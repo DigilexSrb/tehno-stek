@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<!-- Generisano: tools/build_pages.py iz index.html + templates/proizvod.html — ne menjati ručno -->
+<html lang="sr-Latn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proizvod | Tehno Štek</title>
+  <meta name="description" content="Tehno Štek — veš mašine, frižideri, šporeti, klima uređaji, televizori i mali kućni aparati. Prodavnica u Nišu, Bulevar Svetog Cara Konstantina 1.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ========== SVG SPRITE (line-art u stilu logoa) ========== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="art-washer" viewBox="0 0 100 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="18" y="8" width="64" height="84" rx="6"/>
+        <path d="M18 26h64"/>
+        <rect x="24" y="14" width="14" height="6" rx="1.5"/>
+        <circle cx="57" cy="17" r="3"/>
+        <rect x="66" y="14" width="10" height="6" rx="1.5" style="stroke:var(--accent)"/>
+        <circle cx="50" cy="59" r="21"/>
+        <circle cx="50" cy="59" r="14.5" style="stroke:var(--accent)"/>
+        <path d="M40 61c3.5-5 6.5-5 10 0s6.5 5 10 0" style="stroke:var(--accent)"/>
+        <path d="M26 92v3M74 92v3"/>
+      </g>
+    </symbol>
+    <symbol id="art-fridge" viewBox="0 0 100 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="26" y="5" width="48" height="88" rx="6"/>
+        <path d="M26 37h48"/>
+        <path d="M34 14v14" style="stroke:var(--accent)"/>
+        <path d="M34 46v18" style="stroke:var(--accent)"/>
+        <path d="M31 93v3M69 93v3"/>
+      </g>
+    </symbol>
+    <symbol id="art-tv" viewBox="0 0 100 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="16" width="88" height="56" rx="4"/>
+        <path d="M66 26l12 12M60 26l18 18" style="stroke:var(--accent)"/>
+        <path d="M44 72v9M56 72v9M32 83h36"/>
+      </g>
+    </symbol>
+    <symbol id="art-stove" viewBox="0 0 100 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="18" y="8" width="64" height="86" rx="5"/>
+        <path d="M18 24h64"/>
+        <circle cx="29" cy="16" r="3"/><circle cx="41" cy="16" r="3"/><circle cx="53" cy="16" r="3"/>
+        <circle cx="71" cy="16" r="3" style="stroke:var(--accent)"/>
+        <path d="M32 33h36"/>
+        <rect x="26" y="40" width="48" height="44" rx="3"/>
+        <rect x="33" y="48" width="34" height="22" rx="2" style="stroke:var(--accent)"/>
+      </g>
+    </symbol>
+    <symbol id="art-dish" viewBox="0 0 100 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="18" y="8" width="64" height="86" rx="5"/>
+        <path d="M18 22h64"/>
+        <rect x="58" y="12" width="17" height="6" rx="1.5" style="stroke:var(--accent)"/>
+        <circle cx="27" cy="15" r="2.5"/>
+        <path d="M38 31h24"/>
+        <path d="M30 72a9 9 0 0 1 18 0M52 72a9 9 0 0 1 18 0" style="stroke:var(--accent)"/>
+        <path d="M27 76h46"/>
+      </g>
+    </symbol>
+    <symbol id="art-ac" viewBox="0 0 100 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="24" width="88" height="34" rx="9"/>
+        <path d="M14 48h72"/>
+        <circle cx="80" cy="35" r="2.5" style="stroke:var(--accent)"/>
+        <path d="M30 66c5 5-5 9 0 15M50 66c5 5-5 9 0 15M70 66c5 5-5 9 0 15" style="stroke:var(--accent)"/>
+      </g>
+    </symbol>
+    <symbol id="art-vacuum" viewBox="0 0 100 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="50" cy="52" r="36"/>
+        <path d="M24 34a32 32 0 0 1 52 0"/>
+        <circle cx="50" cy="40" r="6" style="stroke:var(--accent)"/>
+        <path d="M30 66h40" style="stroke:var(--accent)"/>
+        <path d="M36 74h28"/>
+      </g>
+    </symbol>
+    <symbol id="art-micro" viewBox="0 0 100 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="22" width="88" height="56" rx="5"/>
+        <rect x="13" y="29" width="56" height="42" rx="2"/>
+        <path d="M76 22v56"/>
+        <path d="M81 33h8M81 41h8M81 49h8"/>
+        <circle cx="85" cy="63" r="4" style="stroke:var(--accent)"/>
+        <path d="M50 36l12 12M44 36l18 18" style="stroke:var(--accent)"/>
+        <path d="M14 78v4M86 78v4"/>
+      </g>
+    </symbol>
+    <symbol id="art-coffee" viewBox="0 0 100 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="24" y="8" width="52" height="84" rx="4"/>
+        <path d="M24 26h52"/>
+        <circle cx="64" cy="17" r="3" style="stroke:var(--accent)"/>
+        <rect x="38" y="32" width="24" height="8" rx="2"/>
+        <path d="M44 48c-3 3 3 6 0 9M54 48c-3 3 3 6 0 9" style="stroke:var(--accent)"/>
+        <path d="M38 64h22v10a5 5 0 0 1-5 5H43a5 5 0 0 1-5-5z"/>
+        <path d="M60 67h3a4 4 0 0 1 0 8h-3"/>
+        <path d="M24 84h52"/>
+      </g>
+    </symbol>
+    <symbol id="art-sound" viewBox="0 0 100 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="42" width="92" height="18" rx="9"/>
+        <circle cx="20" cy="51" r="4"/><circle cx="80" cy="51" r="4"/>
+        <path d="M38 51h24" style="stroke:var(--accent)"/>
+        <path d="M34 30c10-7 22-7 32 0M40 22c6-4 14-4 20 0" style="stroke:var(--accent)"/>
+        <path d="M14 60v6M86 60v6"/>
+      </g>
+    </symbol>
+    <symbol id="art-hood" viewBox="0 0 100 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="40" y="6" width="20" height="30"/>
+        <path d="M40 36 20 60h60L60 36"/>
+        <rect x="14" y="60" width="72" height="9" rx="2"/>
+        <path d="M30 76v6M50 76v6M70 76v6" style="stroke:var(--accent)"/>
+      </g>
+    </symbol>
+    <symbol id="art-blender" viewBox="0 0 100 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M34 8h34l-6 54H40z"/>
+        <path d="M30 8h42"/>
+        <path d="M44 48l6-6 6 6M50 42v8" style="stroke:var(--accent)"/>
+        <rect x="32" y="62" width="38" height="28" rx="4"/>
+        <circle cx="51" cy="76" r="5" style="stroke:var(--accent)"/>
+        <path d="M68 18h6v28h-8"/>
+      </g>
+    </symbol>
+    <symbol id="art-dryer" viewBox="0 0 100 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="18" y="8" width="64" height="84" rx="6"/>
+        <path d="M18 26h64"/>
+        <circle cx="30" cy="17" r="4" style="stroke:var(--accent)"/>
+        <path d="M42 17h32"/>
+        <circle cx="50" cy="59" r="21"/>
+        <circle cx="50" cy="59" r="14.5" stroke-dasharray="4 4" style="stroke:var(--accent)"/>
+        <path d="M26 92v3M74 92v3"/>
+      </g>
+    </symbol>
+    <symbol id="art-laptop" viewBox="0 0 100 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="16" y="20" width="68" height="44" rx="3"/>
+        <path d="M6 70h88l-6 8H12z"/>
+        <path d="M44 74h12" style="stroke:var(--accent)"/>
+        <path d="M60 30l12 12M54 30l18 18" style="stroke:var(--accent)"/>
+      </g>
+    </symbol>
+    <symbol id="art-heater" viewBox="0 0 100 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="14" y="30" width="12" height="54" rx="5"/>
+        <rect x="30" y="30" width="12" height="54" rx="5"/>
+        <rect x="46" y="30" width="12" height="54" rx="5"/>
+        <rect x="62" y="30" width="12" height="54" rx="5"/>
+        <path d="M78 40h8M78 74h8"/>
+        <path d="M28 8c-4 4 4 8 0 12M44 8c-4 4 4 8 0 12M60 8c-4 4 4 8 0 12" style="stroke:var(--accent)"/>
+      </g>
+    </symbol>
+
+    <!-- UI ikone -->
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 20s-7.5-4.6-9.3-9.2C1.5 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.5 3.1 4.3 6.3C19.5 15.4 12 20 12 20Z"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.3h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></g></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M17 4v16M3 8l4-4 4 4M13 16l4 4 4-4"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9h4.5l3.5 3.5V16h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></g></symbol>
+    <symbol id="i-recycle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></g></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M5 3.5h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.8 6.8l1.4-2.2 4.3 1.7V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.5z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></symbol>
+    <symbol id="i-hex" viewBox="0 0 100 100"><path d="M50 4 90 27v46L50 96 10 73V27Z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ========== TOP BAR ========== -->
+<div class="topbar">
+  <div class="container topbar__in">
+    <div class="topbar__promo">
+      <svg class="ico"><use href="#i-pin"/></svg>
+      <span>Prodavnica u Nišu · <b>Bulevar Svetog Cara Konstantina 1</b></span>
+      <span class="topbar__sep">·</span>
+      <span class="hide-sm"><b data-total>—</b> proizvoda na stanju</span>
+    </div>
+    <nav class="topbar__links">
+      <a href="#">Prodavnice</a>
+      <a href="#">Praćenje porudžbine</a>
+      <a href="#">Pomoć</a>
+      <a href="tel:+381110000000" class="topbar__phone"><svg class="ico"><use href="#i-phone"/></svg> 011 / 000-0000</a>
+    </nav>
+  </div>
+</div>
+
+<!-- ========== HEADER ========== -->
+<header class="header" id="header">
+  <div class="container header__in">
+    <button class="icon-btn header__burger" id="burger" aria-label="Meni"><svg><use href="#i-menu"/></svg></button>
+
+    <a href="index.html" class="brand" aria-label="Tehno Štek — početna">
+      <img src="assets/img/wordmark.png" alt="Tehno Štek" width="320" height="45">
+      <span class="brand__tag">Elektronika &amp; bela tehnika</span>
+    </a>
+
+    <form class="search" id="search" role="search" action="kategorija.html">
+      <select class="search__cat" aria-label="Kategorija">
+        <option>Sve kategorije</option>
+        <option>Bela tehnika</option>
+        <option>Ugradna tehnika</option>
+        <option>TV i audio</option>
+        <option>Klima i grejanje</option>
+        <option>Mali kućni aparati</option>
+      </select>
+      <input type="search" id="searchInput" name="q" placeholder="Šta tražite danas? npr. veš mašina 8 kg" autocomplete="off">
+      <button class="search__btn" aria-label="Pretraga"><svg><use href="#i-search"/></svg></button>
+      <div class="search__drop" id="searchDrop"></div>
+    </form>
+
+    <div class="header__actions">
+      <a href="#" class="hact hide-md"><svg><use href="#i-user"/></svg><span><small>Zdravo,</small>Prijava</span></a>
+      <a href="#" class="hact hact--icon hide-sm" aria-label="Uporedi"><svg><use href="#i-compare"/></svg><em class="badge" id="cmpCount">0</em></a>
+      <a href="#" class="hact hact--icon" aria-label="Lista želja"><svg><use href="#i-heart"/></svg><em class="badge" id="wishCount">0</em></a>
+      <button class="hact hact--cart" id="cartBtn" aria-label="Korpa">
+        <span class="hact__ic"><svg><use href="#i-cart"/></svg><em class="badge badge--red" id="cartCount">0</em></span>
+        <span class="hide-md"><small>Korpa</small><b id="cartTotal">0 RSD</b></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="container nav__in">
+      <div class="nav__all">
+        <button class="nav__allbtn" id="megaBtn"><svg><use href="#i-menu"/></svg> Sve kategorije</button>
+        <div class="mega" id="mega">
+          <a href="kategorija.html?k=ugradna" class="mega__promo">
+            <span class="eyebrow">Ugradni set</span>
+            <strong>Rerna + ploča + napa</strong>
+            <span>za kompletnu kuhinju</span>
+            <div class="mega__photo" data-photo="7333394120072|ugradna"></div>
+          </a>
+        </div>
+      </div>
+      <ul class="nav__links">
+        <li><a href="kategorija.html?k=bela">Bela tehnika</a></li>
+        <li><a href="kategorija.html?k=ugradna">Ugradna tehnika</a></li>
+        <li><a href="kategorija.html?k=tvaudio">TV i audio</a></li>
+        <li><a href="kategorija.html?k=klimagrejanje">Klima i grejanje</a></li>
+        <li><a href="kategorija.html?k=malikucni">Mali kućni aparati</a></li>
+        <li><a href="index.html#brendovi">Brendovi</a></li>
+      </ul>
+      <div class="nav__right">
+        <a href="index.html#stek" class="nav__hot"><svg><use href="#i-bolt"/></svg> Dnevni štek</a>
+        <a href="kategorija.html?promo=1" class="nav__sale">Akcije %</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobilni meni -->
+<aside class="drawer drawer--left" id="mobileMenu" aria-hidden="true">
+  <div class="drawer__head">
+    <img src="assets/img/wordmark.png" alt="Tehno Štek" height="26">
+    <button class="icon-btn" data-close aria-label="Zatvori"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="drawer__body mnav">
+    <a href="kategorija.html?k=bela">Bela tehnika <svg><use href="#i-chev"/></svg></a>
+    <a href="kategorija.html?k=ugradna">Ugradna tehnika <svg><use href="#i-chev"/></svg></a>
+    <a href="kategorija.html?k=tvaudio">TV i audio <svg><use href="#i-chev"/></svg></a>
+    <a href="kategorija.html?k=klimagrejanje">Klima i grejanje <svg><use href="#i-chev"/></svg></a>
+    <a href="kategorija.html?k=malikucni">Mali kućni aparati <svg><use href="#i-chev"/></svg></a>
+    <a href="index.html#brendovi">Brendovi <svg><use href="#i-chev"/></svg></a>
+    <a href="index.html#stek" class="mnav__hot">Dnevni štek <svg><use href="#i-chev"/></svg></a>
+    <a href="kategorija.html?promo=1" class="mnav__sale">Akcije % <svg><use href="#i-chev"/></svg></a>
+    <hr>
+    <a href="#">Prijava / Registracija</a>
+    <a href="#">Praćenje porudžbine</a>
+    <a href="#">Prodavnice</a>
+  </div>
+</aside>
+
+<main class="container prodpage">
+  <nav class="crumbs" id="crumbs" aria-label="Putanja"></nav>
+
+  <div class="pd" id="pd">
+    <div class="pd__gallery">
+      <div class="pd__main" id="pdMain">
+        <img id="pdImg" alt="">
+        <button class="pd__nav pd__nav--prev" id="pdPrev" aria-label="Prethodna slika"><svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>
+        <button class="pd__nav pd__nav--next" id="pdNext" aria-label="Sledeća slika"><svg><use href="#i-chev"/></svg></button>
+        <button class="pd__zoom" id="pdZoom" aria-label="Uvećaj sliku"><svg><use href="#i-search"/></svg></button>
+        <span class="pd__counter" id="pdCounter"></span>
+      </div>
+      <div class="pd__thumbs" id="pdThumbs"></div>
+    </div>
+
+    <div class="pd__info">
+      <div class="pd__brandrow">
+        <a class="pd__brand" id="pdBrand" href="#"></a>
+        <span id="pdEnergy"></span>
+      </div>
+      <h1 class="pd__name" id="pdName"></h1>
+      <p class="pd__sub" id="pdSub" hidden></p>
+      <div class="pd__meta" id="pdMeta"></div>
+
+      <ul class="pd__keys" id="pdKeys"></ul>
+      <a href="#pdTabs" class="pd__speclink" id="pdSpecsLink">Sve karakteristike <svg><use href="#i-chev"/></svg></a>
+
+      <div class="pd__buybox" id="pdBuy">
+        <div class="pd__price">
+          <b><span id="pdPrice"></span> <i>RSD</i></b>
+          <small>Cena sa PDV-om</small>
+        </div>
+        <span class="avail" id="pdStock"></span>
+        <div class="pd__actions">
+          <div class="pd__qty">
+            <button type="button" data-step="-1" aria-label="Manje">−</button>
+            <input type="number" id="pdQty" value="1" min="1" max="10" aria-label="Količina">
+            <button type="button" data-step="1" aria-label="Više">+</button>
+          </div>
+          <button class="btn btn--red pd__add" data-pd-add data-qty-from="#pdQty"><svg><use href="#i-cart"/></svg> Dodaj u korpu</button>
+        </div>
+        <div class="pd__tools">
+          <button class="pd__tool" id="pdWish"><svg><use href="#i-heart"/></svg> Lista želja</button>
+          <button class="pd__tool" id="pdCmp"><svg><use href="#i-compare"/></svg> Uporedi</button>
+        </div>
+        <button class="pd__label" id="pdLabel" hidden></button>
+      </div>
+
+      <div class="pd__store">
+        <svg><use href="#i-pin"/></svg>
+        <div>
+          <b>Prodavnica u Nišu</b>
+          <span>Bulevar Svetog Cara Konstantina 1, 18000 Niš</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pd-missing" id="pdMissing" hidden>
+    <h1>Proizvod nije pronađen</h1>
+    <p>Možda više nije u ponudi. Pogledajte slične proizvode u kategorijama.</p>
+    <a href="index.html" class="btn btn--red">Nazad na početnu</a>
+  </div>
+
+  <section class="pd-tabs" id="pdTabs">
+    <div class="pd-tabs__bar" role="tablist">
+      <button class="pd-tab is-active" data-tab="tabDesc" role="tab">Opis</button>
+      <button class="pd-tab" data-tab="tabSpecs" role="tab">Specifikacija</button>
+      <button class="pd-tab" data-tab="tabDecl" role="tab">Deklaracija</button>
+    </div>
+    <div class="pd-panel" id="tabDesc"><p class="muted">Učitavanje…</p></div>
+    <div class="pd-panel" id="tabSpecs" hidden></div>
+    <div class="pd-panel" id="tabDecl" hidden></div>
+  </section>
+
+  <section class="section" id="related">
+    <div class="sec-head">
+      <h2>Slični proizvodi</h2>
+      <div class="sec-head__ctrl">
+        <a href="#" class="sec-head__more" id="relatedMore">Pogledaj sve <svg><use href="#i-chev"/></svg></a>
+        <button class="round-btn" data-scroll="-1" data-target="rowRelated" aria-label="Nazad"><svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>
+        <button class="round-btn" data-scroll="1" data-target="rowRelated" aria-label="Napred"><svg><use href="#i-chev"/></svg></button>
+      </div>
+    </div>
+    <div class="row-scroll" id="rowRelated"></div>
+  </section>
+</main>
+
+<div class="pd-sticky" id="pdSticky">
+  <img id="stickyImg" alt="">
+  <div><span id="stickyName"></span><b id="stickyPrice"></b></div>
+  <button class="btn btn--red" data-pd-add><svg><use href="#i-cart"/></svg> U korpu</button>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="icon-btn lightbox__close" data-lb-close aria-label="Zatvori"><svg><use href="#i-close"/></svg></button>
+  <img id="lbImg" alt="">
+</div>
+
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="container footer__top">
+    <div class="footer__brand">
+      <img src="assets/img/logo.png" alt="Tehno Štek — Electronics &amp; Home Appliances" width="180" height="164">
+      <p>Bela tehnika, elektronika i mali kućni aparati — vodećih brendova, u Nišu.</p>
+      <div class="footer__contact">
+        <a href="tel:+381110000000"><svg><use href="#i-phone"/></svg> 011 / 000-0000</a>
+        <a class="footer__addr" href="https://www.google.com/maps/search/?api=1&amp;query=Bulevar+Svetog+Cara+Konstantina+1%2C+18000+Ni%C5%A1" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg> Bulevar Svetog Cara Konstantina 1, 18000 Niš</a>
+      </div>
+    </div>
+    <div class="footer__col">
+      <h4>Kupovina</h4>
+      <a href="#">Kako kupiti</a><a href="#">Načini plaćanja</a>
+    </div>
+    <div class="footer__col">
+      <h4>Korisnički servis</h4>
+      <a href="#">Praćenje porudžbine</a><a href="#">Reklamacije</a><a href="#">Garancija</a><a href="#">Povraćaj robe</a><a href="#">Česta pitanja</a>
+    </div>
+    <div class="footer__col">
+      <h4>Tehno Štek</h4>
+      <a href="#">O nama</a><a href="#">Prodavnice</a><a href="#">Karijera</a><a href="#">Za firme</a><a href="#">Kontakt</a>
+    </div>
+  </div>
+  <div class="container"><div class="footer__bottom">
+    <span>© 2026 Tehno Štek. Sva prava zadržana. Cene su izražene u dinarima sa PDV-om.</span>
+    <div class="pay">
+      <span>Visa</span><span>Mastercard</span><span>DinaCard</span><span>Pouzećem</span><span>Virman</span>
+    </div>
+    <div class="legal"><a href="#">Uslovi korišćenja</a><a href="#">Privatnost</a><a href="#">Kolačići</a></div>
+  </div></div>
+</footer>
+
+<!-- ========== KORPA (drawer) ========== -->
+<aside class="drawer drawer--right" id="cartDrawer" aria-hidden="true">
+  <div class="drawer__head">
+    <h3>Vaša korpa <span id="cartHeadCount">(0)</span></h3>
+    <button class="icon-btn" data-close aria-label="Zatvori"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="drawer__body" id="cartList"></div>
+  <div class="drawer__foot">
+    <div class="cart-sum"><span>Ukupno</span><b id="cartSum">0 RSD</b></div>
+    <button class="btn btn--red btn--block">Nastavi na plaćanje</button>
+    <button class="btn btn--ghost btn--block" data-close>Nastavi kupovinu</button>
+  </div>
+</aside>
+<div class="overlay" id="overlay"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data/products.js"></script>
+<script src="js/main.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>
