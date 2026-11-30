@@ -666,3 +666,57 @@ input[type=range] { width: 100%; accent-color: var(--red); height: 24px; }
 @media (max-width: 640px) { .card__media img { inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); } }
 .footer__contact a.footer__addr { font-family: var(--font-body); font-size: 14px; font-weight: 400; color: #a9a9b2; }
 .footer__contact a.footer__addr:hover { color: #fff; }
+
+/* ==========================================================
+   Fotografije umesto ikonica (hero, promo, baneri, vodič, saveti)
+   ========================================================== */
+:root { --hex: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+[data-photo] img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.hero-hex { position: relative; width: 262px; height: 300px; background: #fff; clip-path: var(--hex); padding: 62px 34px; }
+.slide.is-active .hero-hex { animation: floatIn .8s ease both; }
+
+.promo > div { max-width: 62%; }
+.promo__photo { position: absolute; right: 14px; bottom: 12px; width: 140px; height: 170px; transition: transform .3s; }
+.promo__photo img { mix-blend-mode: multiply; }
+.promo__photo--tile { width: 124px; height: 142px; background: #fff; clip-path: var(--hex); padding: 38px 14px; bottom: 50%; transform: translateY(50%); }
+.promo:hover .promo__photo { transform: scale(1.04); }
+.promo:hover .promo__photo--tile { transform: translateY(50%) scale(1.04); }
+
+.banner__photos { display: flex; align-items: flex-end; gap: 10px; flex: none; }
+.banner__photos > div { width: 112px; height: 140px; transition: transform .3s; }
+.banner__photos > div:nth-child(2) { height: 170px; }
+.banner__photos img { mix-blend-mode: multiply; }
+.banner__photos--tiles > div { background: #fff; border-radius: 12px; padding: 12px; width: 108px; height: 118px; }
+.banner__photos--tiles > div:nth-child(2) { height: 150px; }
+.banner__photos--tiles img { mix-blend-mode: normal; }
+.banner:hover .banner__photos > div:nth-child(2) { transform: translateY(-6px); }
+
+.finder__photo { position: absolute; right: 0; bottom: 0; width: 230px; height: 250px; }
+.finder__photo img { mix-blend-mode: multiply; object-position: bottom right; }
+.tip__img--photo { padding: 18px; }
+.tip__img--photo img { width: 70%; height: 100%; margin: 0 auto; mix-blend-mode: multiply; transition: transform .35s; }
+.tip:hover .tip__img--photo img { transform: scale(1.05); }
+.mega__photo { position: absolute; right: 12px; bottom: 12px; width: 112px; height: 104px; background: #fff; border-radius: 10px; padding: 8px; }
+
+.sec-head > div:first-child .eyebrow { display: block; margin: 0 0 6px 18px; }
+
+@media (max-width: 1024px) {
+  .finder__photo { display: none; }
+}
+@media (max-width: 860px) {
+  .hero-hex { width: 176px; height: 202px; padding: 42px 22px; }
+}
+@media (max-width: 640px) {
+  .promo__photo { width: 110px; height: 140px; }
+  .promo__photo--tile { width: 104px; height: 120px; padding: 32px 12px; }
+  .banner { flex-direction: column; align-items: stretch; }
+  .banner__photos { justify-content: center; }
+  .banner__photos > div, .banner__photos--tiles > div { width: 30%; height: 110px; }
+  .banner__photos > div:nth-child(2), .banner__photos--tiles > div:nth-child(2) { height: 130px; }
+}
+/* .promo > div je za tekst — fotografija ima svoja pravila */
+.promo > .promo__photo { position: absolute; z-index: 0; display: block; max-width: none; align-self: auto; }
+.promo > .promo__photo--tile { width: 150px; height: 172px; padding: 52px 12px; }
+@media (max-width: 640px) { .promo > .promo__photo--tile { width: 116px; height: 134px; padding: 40px 10px; } }
+.promo > .promo__photo { z-index: auto; }

@@ -84,6 +84,20 @@
   });
   $('#rowTv').innerHTML = inCat('tv').slice(0, 12).map(card).join('');
 
+  /* ---------- Dodatni redovi po kategoriji ---------- */
+  $$('[data-row]').forEach(row => {
+    const items = inCat(row.dataset.row).slice(0, 12);
+    if (!items.length) { row.closest('section').hidden = true; return; }
+    row.innerHTML = items.map(card).join('');
+  });
+
+  /* ---------- Prave fotografije umesto ikonica: data-photo="šifra|rezervna kategorija" ---------- */
+  $$('[data-photo]').forEach(el => {
+    const [id, cat] = el.dataset.photo.split('|');
+    const p = byId(id) || inCat(cat)[0];
+    if (p) el.innerHTML = `<img src="${esc(p.img)}" alt="${esc(p.full)}" title="${esc(p.name)}">`;
+  });
+
   /* ---------- Brendovi (najzastupljeniji u katalogu) ---------- */
   const brandCount = {};
   PRODUCTS.forEach(p => { if (p.brand) brandCount[p.brand] = (brandCount[p.brand] || 0) + 1; });

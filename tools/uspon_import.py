@@ -107,6 +107,19 @@ def feed_source(arg):
     return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=600)
 
 
+def trim_white(im, margin=0.04):
+    """Odseca bele ivice oko proizvoda (Uspon slike imaju velike margine)."""
+    from PIL import ImageChops, Image
+    diff = ImageChops.difference(im, Image.new("RGB", im.size, (255, 255, 255))).convert("L").point(lambda v: 255 if v > 12 else 0)
+    box = diff.getbbox()
+    if not box:
+        return im
+    w, h = box[2] - box[0], box[3] - box[1]
+    m = int(max(w, h) * margin)
+    box = (max(0, box[0] - m), max(0, box[1] - m), min(im.width, box[2] + m), min(im.height, box[3] + m))
+    return im.crop(box)
+
+
 def fetch_image(url, dest):
     if dest.exists():
         return True
@@ -123,6 +136,7 @@ def fetch_image(url, dest):
             im = bg
         else:
             im = im.convert("RGB")
+        im = trim_white(im)
         im.thumbnail((600, 600))
         im.save(dest, "WEBP", quality=82, method=6)
         return True

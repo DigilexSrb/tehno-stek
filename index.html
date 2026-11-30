@@ -268,8 +268,8 @@
           <a href="#" class="mega__promo">
             <span class="eyebrow">Ugradni set</span>
             <strong>Rerna + ploča + napa</strong>
-            <span>uštedi do <b>15%</b></span>
-            <svg class="art"><use href="#art-stove"/></svg>
+            <span>za kompletnu kuhinju</span>
+            <div class="mega__photo" data-photo="7333394120072|ugradna"></div>
           </a>
         </div>
       </div>
@@ -328,7 +328,7 @@
         </div>
         <div class="slide__art">
           <svg class="hexbg" viewBox="0 0 100 100"><use href="#i-hex"/></svg>
-          <svg class="art art--hero"><use href="#art-washer"/></svg>
+          <div class="hero-hex" data-photo="7333394146492|ves"></div>
           <span class="slide__price"><small>već od</small><span data-min="ves">—</span> <i>RSD</i></span>
         </div>
       </article>
@@ -344,7 +344,7 @@
         </div>
         <div class="slide__art">
           <svg class="hexbg" viewBox="0 0 100 100"><use href="#i-hex"/></svg>
-          <svg class="art art--hero"><use href="#art-tv"/></svg>
+          <div class="hero-hex" data-photo="5901292531966|tv"></div>
           <span class="slide__price"><small>rata od</small><span data-rate="tv">—</span> <i>RSD</i></span>
         </div>
       </article>
@@ -360,7 +360,7 @@
         </div>
         <div class="slide__art">
           <svg class="hexbg" viewBox="0 0 100 100"><use href="#i-hex"/></svg>
-          <svg class="art art--hero"><use href="#art-stove"/></svg>
+          <div class="hero-hex" data-photo="7333394023892|ugradna"></div>
           <span class="slide__price"><small>već od</small><span data-min="ugradna">—</span> <i>RSD</i></span>
         </div>
       </article>
@@ -378,7 +378,7 @@
           <strong>Do 10.000 RSD<br>za tvoj stari uređaj</strong>
           <span class="link">Proveri vrednost <svg><use href="#i-chev"/></svg></span>
         </div>
-        <svg class="art"><use href="#art-fridge"/></svg>
+        <div class="promo__photo" data-photo="8690842603549|frizideri"></div>
       </a>
       <a href="#" class="promo promo--red">
         <div>
@@ -386,7 +386,7 @@
           <strong>Inverter klima<br>sa montažom</strong>
           <span class="link">Od <span data-min="klime">—</span>&nbsp;RSD <svg><use href="#i-chev"/></svg></span>
         </div>
-        <svg class="art"><use href="#art-ac"/></svg>
+        <div class="promo__photo promo__photo--tile" data-photo="14882|klime"></div>
       </a>
     </div>
   </section>
@@ -467,7 +467,7 @@
         <span class="eyebrow">Vodič za kupovinu</span>
         <h2>Pronađi pravu veš mašinu za 20 sekundi</h2>
         <p>Odgovori na tri pitanja, a mi ćemo suziti izbor na modele koji zaista odgovaraju tvom domaćinstvu.</p>
-        <svg class="art art--finder"><use href="#art-washer"/></svg>
+        <div class="finder__photo" data-photo="EW6F8482E|ves"></div>
       </div>
       <form class="finder__form" id="finder" onsubmit="return false">
         <fieldset>
@@ -496,6 +496,19 @@
     </div>
   </section>
 
+
+  <section class="section container">
+    <div class="sec-head">
+      <div><h2>Frižideri i zamrzivači</h2></div>
+      <div class="sec-head__ctrl">
+        <a href="#" class="sec-head__more">Pogledaj sve <svg><use href="#i-chev"/></svg></a>
+        <button class="round-btn" data-scroll="-1" data-target="row-frizideri" aria-label="Nazad"><svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>
+        <button class="round-btn" data-scroll="1" data-target="row-frizideri" aria-label="Napred"><svg><use href="#i-chev"/></svg></button>
+      </div>
+    </div>
+    <div class="row-scroll" id="row-frizideri" data-row="frizideri"></div>
+  </section>
+
   <!-- ========== PROMO BANERI ========== -->
   <section class="section container banners">
     <a href="#" class="banner banner--dark">
@@ -505,9 +518,10 @@
         <p>Rerne, ploče i aspiratori istog brenda — složi komplet za svoju kuhinju.</p>
         <span class="btn btn--red btn--sm">Složi set</span>
       </div>
-      <div class="banner__arts">
-        <svg class="art"><use href="#art-hood"/></svg>
-        <svg class="art"><use href="#art-stove"/></svg>
+      <div class="banner__photos banner__photos--tiles">
+        <div data-photo="4242005095476|ugradna"></div>
+        <div data-photo="7333394120072|ugradna"></div>
+        <div data-photo="7332543484140|ugradna"></div>
       </div>
     </a>
     <a href="#" class="banner banner--soft">
@@ -517,9 +531,10 @@
         <p>Aparati za kafu, airfryeri, blenderi i sokovnici za svaki dan.</p>
         <span class="btn btn--dark btn--sm">Pogledaj</span>
       </div>
-      <div class="banner__arts">
-        <svg class="art"><use href="#art-coffee"/></svg>
-        <svg class="art"><use href="#art-blender"/></svg>
+      <div class="banner__photos">
+        <div data-photo="3045380404144|mali"></div>
+        <div data-photo="8590669351732|mali"></div>
+        <div data-photo="8422160055430|mali"></div>
       </div>
     </a>
   </section>
@@ -537,10 +552,60 @@
     <div class="row-scroll" id="rowTv"></div>
   </section>
 
+
+  <section class="section container">
+    <div class="sec-head">
+      <div><span class="eyebrow">Sezona grejanja</span><h2>Grejanje za zimu</h2></div>
+      <div class="sec-head__ctrl">
+        <a href="#" class="sec-head__more">Pogledaj sve <svg><use href="#i-chev"/></svg></a>
+        <button class="round-btn" data-scroll="-1" data-target="row-grejanje" aria-label="Nazad"><svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>
+        <button class="round-btn" data-scroll="1" data-target="row-grejanje" aria-label="Napred"><svg><use href="#i-chev"/></svg></button>
+      </div>
+    </div>
+    <div class="row-scroll" id="row-grejanje" data-row="grejanje"></div>
+  </section>
+
+  <section class="section container">
+    <div class="sec-head">
+      <div><h2>Ugradna tehnika</h2></div>
+      <div class="sec-head__ctrl">
+        <a href="#" class="sec-head__more">Pogledaj sve <svg><use href="#i-chev"/></svg></a>
+        <button class="round-btn" data-scroll="-1" data-target="row-ugradna" aria-label="Nazad"><svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>
+        <button class="round-btn" data-scroll="1" data-target="row-ugradna" aria-label="Napred"><svg><use href="#i-chev"/></svg></button>
+      </div>
+    </div>
+    <div class="row-scroll" id="row-ugradna" data-row="ugradna"></div>
+  </section>
+
   <!-- ========== BRENDOVI ========== -->
   <section class="section container">
     <div class="sec-head"><h2>Brendovi u ponudi</h2></div>
     <div class="brands" id="brands"></div>
+  </section>
+
+
+  <section class="section container">
+    <div class="sec-head">
+      <div><h2>Mali kućni aparati</h2></div>
+      <div class="sec-head__ctrl">
+        <a href="#" class="sec-head__more">Pogledaj sve <svg><use href="#i-chev"/></svg></a>
+        <button class="round-btn" data-scroll="-1" data-target="row-mali" aria-label="Nazad"><svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>
+        <button class="round-btn" data-scroll="1" data-target="row-mali" aria-label="Napred"><svg><use href="#i-chev"/></svg></button>
+      </div>
+    </div>
+    <div class="row-scroll" id="row-mali" data-row="mali"></div>
+  </section>
+
+  <section class="section container">
+    <div class="sec-head">
+      <div><h2>Usisivači</h2></div>
+      <div class="sec-head__ctrl">
+        <a href="#" class="sec-head__more">Pogledaj sve <svg><use href="#i-chev"/></svg></a>
+        <button class="round-btn" data-scroll="-1" data-target="row-usisivaci" aria-label="Nazad"><svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>
+        <button class="round-btn" data-scroll="1" data-target="row-usisivaci" aria-label="Napred"><svg><use href="#i-chev"/></svg></button>
+      </div>
+    </div>
+    <div class="row-scroll" id="row-usisivaci" data-row="usisivaci"></div>
   </section>
 
   <!-- ========== SAVETI ========== -->
@@ -551,7 +616,7 @@
     </div>
     <div class="tips">
       <a href="#" class="tip">
-        <div class="tip__img"><svg class="art"><use href="#art-fridge"/></svg></div>
+        <div class="tip__img tip__img--photo" data-photo="3838782407000|frizideri"></div>
         <span class="tip__tag">Frižideri</span>
         <h3>NoFrost ili klasični frižider — šta se zaista isplati?</h3>
         <p>Razlike u potrošnji, održavanju i ceni, objašnjene bez marketinških fraza.</p>
@@ -563,7 +628,7 @@
         <p>Šta znače klase od A do G i koliko zaista štedite na godišnjem računu za struju.</p>
       </a>
       <a href="#" class="tip">
-        <div class="tip__img"><svg class="art"><use href="#art-ac"/></svg></div>
+        <div class="tip__img tip__img--photo" data-photo="46162|klime"></div>
         <span class="tip__tag">Klima uređaji</span>
         <h3>Koliko BTU vam treba za vašu sobu?</h3>
         <p>Brza računica po kvadraturi, orijentaciji prostora i izolaciji.</p>
