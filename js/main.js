@@ -12,8 +12,6 @@
   const GROUP_ORDER = ['Mašine za pranje veša', 'Pranje i sušenje veša', 'Mašine za sušenje veša'];
   const inCat = cat => PRODUCTS.filter(p => p.cat === cat)
     .sort((a, b) => (GROUP_ORDER.indexOf(a.group) + 1 || 9) - (GROUP_ORDER.indexOf(b.group) + 1 || 9));
-  const months = price => price >= 40000 ? 24 : 12;
-  const rateText = p => `ili <b>${months(p.price)} × ${fmt(Math.ceil(p.price / months(p.price)))} RSD</b>`;
 
   /* ---------- Stanje (localStorage), čisti stavke kojih više nema u katalogu ---------- */
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem('ts2_' + k)) ?? d; } catch { return d; } };
@@ -47,9 +45,8 @@
         <div class="card__specs">${p.specs.map(esc).join(' · ') || '&nbsp;'}</div>
         <div class="price">
           <b>${fmt(p.price)} <i>RSD</i></b>
-          <span class="rate">${rateText(p)}</span>
         </div>
-        <span class="avail ${p.stock === 'low' ? 'avail--low' : ''}">${p.stock === 'low' ? '<span>Mali broj komada</span>' : '<span>Na stanju<span class="hide-sm"> · isporuka 1–3 dana</span></span>'}</span>
+        <span class="avail ${p.stock === 'low' ? 'avail--low' : ''}">${p.stock === 'low' ? '<span>Mali broj komada</span>' : '<span>Na stanju</span>'}</span>
         <div class="card__foot">
           <button class="btn btn--dark" data-add="${esc(p.id)}"><svg><use href="#i-cart"/></svg><span>U korpu</span></button>
         </div>
@@ -70,7 +67,8 @@
 
   /* ---------- Hero cene iz kataloga ---------- */
   $$('[data-min]').forEach(el => { const c = DATA.cats[el.dataset.min]; if (c?.min) el.textContent = fmt(c.min); });
-  $$('[data-rate]').forEach(el => { const c = DATA.cats[el.dataset.rate]; if (c?.min) el.textContent = fmt(Math.ceil(c.min / months(c.min))); });
+  const TOTAL = Object.values(DATA.cats).reduce((s, c) => s + (c.count || 0), 0);
+  $$('[data-total]').forEach(el => { el.textContent = fmt(TOTAL); });
 
   /* ---------- Tabovi + red televizora ---------- */
   const grid = $('#gridFeatured');
@@ -115,13 +113,11 @@
     $('#dealSpecs').innerHTML = DEAL.specs.map(s => `<li>${esc(s)}</li>`).join('') +
       (DEAL.energy ? `<li>Energetska klasa ${energy(DEAL.energy)}</li>` : '');
     $('#dealPrice').textContent = fmt(DEAL.price);
-    $('#dealRate').innerHTML = rateText(DEAL);
-    $('#dealStock').innerHTML = '<span class="avail">Na stanju · isporuka 1–3 dana</span>';
+    $('#dealStock').innerHTML = '<span class="avail">Na stanju</span>';
     $('#dealAdd').dataset.add = DEAL.id;
   } else $('#stek').hidden = true;
 
   /* ---------- Korpa ---------- */
-  const FREE = 10000;
   function updateCounters() {
     const items = Object.entries(state.cart);
     const count = items.reduce((s, [, q]) => s + q, 0);
@@ -133,10 +129,6 @@
     $('#wishCount').textContent = state.wish.size;
     $('#cmpCount').textContent = state.cmp.size;
 
-    const left = FREE - total;
-    $('#freeship').innerHTML = total === 0 ? '' : (left > 0
-      ? `Još <b>${rsd(left)}</b> do besplatne dostave<div class="freeship__bar"><span style="width:${(total / FREE) * 100}%"></span></div>`
-      : `<b>Ostvarili ste besplatnu dostavu</b><div class="freeship__bar"><span style="width:100%"></span></div>`);
 
     $('#cartList').innerHTML = items.length ? items.map(([id, q]) => {
       const p = byId(id);

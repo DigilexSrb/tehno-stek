@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tehno Štek — Bela tehnika i elektronika</title>
-  <meta name="description" content="Tehno Štek — veš mašine, frižideri, šporeti, klima uređaji, televizori i mali kućni aparati. Dostava i montaža, plaćanje na rate.">
+  <meta name="description" content="Tehno Štek — veš mašine, frižideri, šporeti, klima uređaji, televizori i mali kućni aparati. Prodavnica u Nišu, Bulevar Svetog Cara Konstantina 1.">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -190,10 +190,10 @@
 <div class="topbar">
   <div class="container topbar__in">
     <div class="topbar__promo">
-      <svg class="ico"><use href="#i-truck"/></svg>
-      <span>Besplatna dostava za porudžbine preko <b>10.000 RSD</b></span>
+      <svg class="ico"><use href="#i-pin"/></svg>
+      <span>Prodavnica u Nišu · <b>Bulevar Svetog Cara Konstantina 1</b></span>
       <span class="topbar__sep">·</span>
-      <span class="hide-sm">Plaćanje do <b>36 rata</b> bez kamate</span>
+      <span class="hide-sm"><b data-total>—</b> proizvoda na stanju</span>
     </div>
     <nav class="topbar__links">
       <a href="#">Prodavnice</a>
@@ -320,7 +320,7 @@
         <div class="slide__text">
           <span class="eyebrow eyebrow--light">Bela tehnika</span>
           <h1>Veš mašine<br><span class="red">za svaki dom.</span></h1>
-          <p>Pranje, sušenje i kombinovani modeli vodećih brendova — sa dostavom i povezivanjem.</p>
+          <p>Pranje, sušenje i kombinovani modeli vodećih brendova — Bosch, Electrolux, Beko, Gorenje i drugi.</p>
           <div class="slide__cta">
             <a href="#" class="btn btn--red">Pogledaj ponudu</a>
             <a href="#" class="btn btn--ghost-light">Sve akcije</a>
@@ -335,7 +335,7 @@
       <article class="slide">
         <div class="slide__text">
           <span class="eyebrow eyebrow--light">TV sezona</span>
-          <h1>Gledaj veće.<br><span class="red">Plati na 24 rate.</span></h1>
+          <h1>Gledaj veće.<br><span class="red">Do 85 inča.</span></h1>
           <p>4K, QLED i Mini LED televizori od 43" do 85" — Samsung, LG, Philips, TCL, Tesla i drugi.</p>
           <div class="slide__cta">
             <a href="#" class="btn btn--red">Izaberi televizor</a>
@@ -345,14 +345,14 @@
         <div class="slide__art">
           <svg class="hexbg" viewBox="0 0 100 100"><use href="#i-hex"/></svg>
           <div class="hero-hex" data-photo="5901292531966|tv"></div>
-          <span class="slide__price"><small>rata od</small><span data-rate="tv">—</span> <i>RSD</i></span>
+          <span class="slide__price"><small>već od</small><span data-min="tv">—</span> <i>RSD</i></span>
         </div>
       </article>
       <article class="slide">
         <div class="slide__text">
           <span class="eyebrow eyebrow--light">Ugradna tehnika</span>
           <h1>Kompletiraj<br><span class="red">svoju kuhinju.</span></h1>
-          <p>Ugradne rerne, ploče i aspiratori vodećih brendova — sa dostavom i montažom.</p>
+          <p>Ugradne rerne, ploče i aspiratori vodećih brendova za kompletnu kuhinju.</p>
           <div class="slide__cta">
             <a href="#" class="btn btn--red">Složi svoj set</a>
             <a href="#" class="btn btn--ghost-light">Saznaj više</a>
@@ -393,10 +393,10 @@
 
   <!-- ========== USP ========== -->
   <section class="container"><div class="usp">
-    <div class="usp__item"><svg><use href="#i-truck"/></svg><div><b>Dostava i montaža</b><span>Na adresu, za 1–3 radna dana</span></div></div>
+    <div class="usp__item"><svg><use href="#i-cart"/></svg><div><b><span data-total>—</span> proizvoda na stanju</b><span>Bela tehnika, TV i mali aparati</span></div></div>
     <div class="usp__item"><svg><use href="#i-pin"/></svg><div><b>Prodavnica u Nišu</b><span>Bulevar Svetog Cara Konstantina 1</span></div></div>
-    <div class="usp__item"><svg><use href="#i-card"/></svg><div><b>Do 36 rata</b><span>Platnim karticama, bez kamate</span></div></div>
-    <div class="usp__item"><svg><use href="#i-shield"/></svg><div><b>Produžena garancija</b><span>Do 5 godina mirne glave</span></div></div>
+    <div class="usp__item"><svg><use href="#i-star"/></svg><div><b>Vodeći brendovi</b><span>Bosch, Samsung, Electrolux, Gorenje…</span></div></div>
+    <a href="#finder" class="usp__item"><svg><use href="#i-search"/></svg><div><b>Pomoć pri izboru</b><span>Vodič za kupovinu i saveti</span></div></a>
   </div></section>
 
   <!-- ========== KATEGORIJE ========== -->
@@ -432,7 +432,6 @@
           <ul class="specs" id="dealSpecs"></ul>
           <div class="price price--lg">
             <b><span id="dealPrice"></span> <i>RSD</i></b>
-            <span class="rate" id="dealRate"></span>
           </div>
           <div class="stock">
             <small id="dealStock"></small>
@@ -660,7 +659,7 @@
   <div class="container footer__top">
     <div class="footer__brand">
       <img src="assets/img/logo.png" alt="Tehno Štek — Electronics &amp; Home Appliances" width="180" height="164">
-      <p>Bela tehnika, elektronika i mali kućni aparati — sa dostavom, montažom i podrškom posle kupovine.</p>
+      <p>Bela tehnika, elektronika i mali kućni aparati — vodećih brendova, u Nišu.</p>
       <div class="footer__contact">
         <a href="tel:+381110000000"><svg><use href="#i-phone"/></svg> 011 / 000-0000</a>
         <a class="footer__addr" href="https://www.google.com/maps/search/?api=1&amp;query=Bulevar+Svetog+Cara+Konstantina+1%2C+18000+Ni%C5%A1" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg> Bulevar Svetog Cara Konstantina 1, 18000 Niš</a>
@@ -668,7 +667,7 @@
     </div>
     <div class="footer__col">
       <h4>Kupovina</h4>
-      <a href="#">Kako kupiti</a><a href="#">Načini plaćanja</a><a href="#">Kupovina na rate</a><a href="#">Dostava i montaža</a>
+      <a href="#">Kako kupiti</a><a href="#">Načini plaćanja</a>
     </div>
     <div class="footer__col">
       <h4>Korisnički servis</h4>
@@ -696,7 +695,6 @@
   </div>
   <div class="drawer__body" id="cartList"></div>
   <div class="drawer__foot">
-    <div class="freeship" id="freeship"></div>
     <div class="cart-sum"><span>Ukupno</span><b id="cartSum">0 RSD</b></div>
     <button class="btn btn--red btn--block">Nastavi na plaćanje</button>
     <button class="btn btn--ghost btn--block" data-close>Nastavi kupovinu</button>

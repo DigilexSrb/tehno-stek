@@ -24,4 +24,4 @@ Maloprodajna cena = b2b cena + PDV + marža (podešava se u `MARZA` u skripti), 
 URL feeda sa lozinkom **ne ide u repo** (`tools/uspon.local.txt` je u `.gitignore`), a B2B cene se ne upisuju u izlaz.
 
 ## Napomena
-Adresa: Bulevar Svetog Cara Konstantina 1, 18000 Niš. Telefon i marketinške ponude (zamena staro za novo, rate, garancija) su još demo tekst.
+Adresa: Bulevar Svetog Cara Konstantina 1, 18000 Niš. Telefon je još demo. Sajt namerno ne obećava dostavu, montažu, rate, produženu garanciju ni zamenu starog uređaja — prodavnica to ne nudi.
