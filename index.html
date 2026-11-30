@@ -318,9 +318,9 @@
     <div class="slider" id="slider">
       <article class="slide is-active">
         <div class="slide__text">
-          <span class="eyebrow eyebrow--light">Bela nedelja · 1–7. decembar</span>
-          <h1>Veš mašine<br>do <span class="red">-40%</span></h1>
-          <p>Dostava, povezivanje i odnošenje starog uređaja — uključeno u cenu.</p>
+          <span class="eyebrow eyebrow--light">Bela tehnika</span>
+          <h1>Veš mašine<br><span class="red">za svaki dom.</span></h1>
+          <p>Pranje, sušenje i kombinovani modeli vodećih brendova — sa dostavom i povezivanjem.</p>
           <div class="slide__cta">
             <a href="#" class="btn btn--red">Pogledaj ponudu</a>
             <a href="#" class="btn btn--ghost-light">Sve akcije</a>
@@ -329,14 +329,14 @@
         <div class="slide__art">
           <svg class="hexbg" viewBox="0 0 100 100"><use href="#i-hex"/></svg>
           <svg class="art art--hero"><use href="#art-washer"/></svg>
-          <span class="slide__price"><small>već od</small>32.999 <i>RSD</i></span>
+          <span class="slide__price"><small>već od</small><span data-min="ves">—</span> <i>RSD</i></span>
         </div>
       </article>
       <article class="slide">
         <div class="slide__text">
           <span class="eyebrow eyebrow--light">TV sezona</span>
           <h1>Gledaj veće.<br><span class="red">Plati na 24 rate.</span></h1>
-          <p>4K, QLED i OLED televizori od 43" do 85". Zidni nosač na poklon uz svaki TV od 55".</p>
+          <p>4K, QLED i Mini LED televizori od 43" do 85" — Samsung, LG, Philips, TCL, Tesla i drugi.</p>
           <div class="slide__cta">
             <a href="#" class="btn btn--red">Izaberi televizor</a>
             <a href="#" class="btn btn--ghost-light">Uporedi modele</a>
@@ -345,14 +345,14 @@
         <div class="slide__art">
           <svg class="hexbg" viewBox="0 0 100 100"><use href="#i-hex"/></svg>
           <svg class="art art--hero"><use href="#art-tv"/></svg>
-          <span class="slide__price"><small>rata od</small>2.290 <i>RSD</i></span>
+          <span class="slide__price"><small>rata od</small><span data-rate="tv">—</span> <i>RSD</i></span>
         </div>
       </article>
       <article class="slide">
         <div class="slide__text">
           <span class="eyebrow eyebrow--light">Ugradna tehnika</span>
-          <h1>Kompletiraj kuhinju,<br><span class="red">uštedi 15%</span></h1>
-          <p>Kupi rernu, ploču i aspirator istog brenda i ostvari dodatni popust na ceo set.</p>
+          <h1>Kompletiraj<br><span class="red">svoju kuhinju.</span></h1>
+          <p>Ugradne rerne, ploče i aspiratori vodećih brendova — sa dostavom i montažom.</p>
           <div class="slide__cta">
             <a href="#" class="btn btn--red">Složi svoj set</a>
             <a href="#" class="btn btn--ghost-light">Saznaj više</a>
@@ -361,7 +361,7 @@
         <div class="slide__art">
           <svg class="hexbg" viewBox="0 0 100 100"><use href="#i-hex"/></svg>
           <svg class="art art--hero"><use href="#art-stove"/></svg>
-          <span class="slide__price"><small>set od</small>79.999 <i>RSD</i></span>
+          <span class="slide__price"><small>već od</small><span data-min="ugradna">—</span> <i>RSD</i></span>
         </div>
       </article>
       <div class="slider__nav">
@@ -384,7 +384,7 @@
         <div>
           <span class="eyebrow eyebrow--light">Klima uređaji</span>
           <strong>Inverter klima<br>sa montažom</strong>
-          <span class="link">Od 44.999 RSD <svg><use href="#i-chev"/></svg></span>
+          <span class="link">Od <span data-min="klime">—</span>&nbsp;RSD <svg><use href="#i-chev"/></svg></span>
         </div>
         <svg class="art"><use href="#art-ac"/></svg>
       </a>
@@ -413,7 +413,7 @@
     <div class="container stek__in">
       <div class="stek__intro">
         <span class="stek__label"><svg><use href="#i-bolt"/></svg> Dnevni štek</span>
-        <h2>Jedan uređaj.<br>Jedan dan.<br><span class="red">Najniža cena.</span></h2>
+        <h2>Jedan uređaj.<br>Jedan dan.<br><span class="red">Štek cena.</span></h2>
         <p>Svakog dana u ponoć otkrivamo novi štek — ograničena količina, dok traju zalihe.</p>
         <div class="timer" id="timer" aria-live="polite">
           <div><b data-t="h">00</b><span>sati</span></div>
@@ -421,28 +421,23 @@
           <div><b data-t="s">00</b><span>sekundi</span></div>
         </div>
       </div>
-      <div class="stek__card">
+      <div class="stek__card" id="dealCard">
         <div class="stek__img">
           <svg class="hexbg" viewBox="0 0 100 100"><use href="#i-hex"/></svg>
-          <svg class="art art--deal"><use href="#art-fridge"/></svg>
-          <span class="disc disc--big">-27%</span>
+          <img id="dealImg" alt="" loading="lazy">
         </div>
         <div class="stek__info">
-          <span class="brandname">Gorenje</span>
-          <h3>Kombinovani frižider NoFrost, 361 L, inox</h3>
-          <ul class="specs">
-            <li>Visina 185 cm</li><li>Total NoFrost</li><li>Energetska klasa <span class="energy energy--C">C</span></li>
-          </ul>
+          <span class="brandname" id="dealBrand"></span>
+          <h3 id="dealName"></h3>
+          <ul class="specs" id="dealSpecs"></ul>
           <div class="price price--lg">
-            <s>74.999 RSD</s>
-            <b>54.999 <i>RSD</i></b>
-            <span class="save">Ušteda 20.000 RSD</span>
+            <b><span id="dealPrice"></span> <i>RSD</i></b>
+            <span class="rate" id="dealRate"></span>
           </div>
           <div class="stock">
-            <div class="stock__bar"><span style="width:62%"></span></div>
-            <small>Prodato <b>37</b> od 60 komada</small>
+            <small id="dealStock"></small>
           </div>
-          <button class="btn btn--red btn--block" data-add="deal">
+          <button class="btn btn--red btn--block" id="dealAdd">
             <svg><use href="#i-cart"/></svg> Dodaj u korpu
           </button>
         </div>
@@ -455,9 +450,11 @@
     <div class="sec-head">
       <h2>Izdvajamo iz ponude</h2>
       <div class="tabs" id="tabs" role="tablist">
-        <button class="tab is-active" data-tab="top" role="tab">Najprodavanije</button>
-        <button class="tab" data-tab="new" role="tab">Novo u ponudi</button>
-        <button class="tab" data-tab="sale" role="tab">Najveći popusti</button>
+        <button class="tab is-active" data-tab="ves" role="tab">Veš mašine</button>
+        <button class="tab" data-tab="frizideri" role="tab">Frižideri</button>
+        <button class="tab" data-tab="sudomasine" role="tab">Sudomašine</button>
+        <button class="tab" data-tab="klime" role="tab">Klime</button>
+        <button class="tab" data-tab="mali" role="tab">Mali aparati</button>
       </div>
     </div>
     <div class="grid" id="gridFeatured"></div>
@@ -505,7 +502,7 @@
       <div>
         <span class="eyebrow eyebrow--light">Ugradni setovi</span>
         <h3>Rerna + ploča + aspirator</h3>
-        <p>Dodatnih <b class="red">-15%</b> kada kupiš ceo set istog brenda.</p>
+        <p>Rerne, ploče i aspiratori istog brenda — složi komplet za svoju kuhinju.</p>
         <span class="btn btn--red btn--sm">Složi set</span>
       </div>
       <div class="banner__arts">
@@ -517,7 +514,7 @@
       <div>
         <span class="eyebrow">Mali kućni aparati</span>
         <h3>Jutro počinje kafom</h3>
-        <p>Espresso aparati i aparati za kafu sa mlinom — <b>do -30%</b>.</p>
+        <p>Aparati za kafu, airfryeri, blenderi i sokovnici za svaki dan.</p>
         <span class="btn btn--dark btn--sm">Pogledaj</span>
       </div>
       <div class="banner__arts">
@@ -530,7 +527,7 @@
   <!-- ========== TV I AUDIO (karusel) ========== -->
   <section class="section container">
     <div class="sec-head">
-      <h2>TV i audio</h2>
+      <h2>Televizori</h2>
       <div class="sec-head__ctrl">
         <a href="#" class="sec-head__more">Pogledaj sve <svg><use href="#i-chev"/></svg></a>
         <button class="round-btn" data-scroll="-1" data-target="rowTv" aria-label="Nazad"><svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>
@@ -543,11 +540,7 @@
   <!-- ========== BRENDOVI ========== -->
   <section class="section container">
     <div class="sec-head"><h2>Brendovi u ponudi</h2></div>
-    <div class="brands">
-      <a href="#">Bosch</a><a href="#">Gorenje</a><a href="#">Beko</a><a href="#">Samsung</a>
-      <a href="#">LG</a><a href="#">Electrolux</a><a href="#">Whirlpool</a><a href="#">Vox</a>
-      <a href="#">Tesla</a><a href="#">Candy</a><a href="#">Philips</a><a href="#">Midea</a>
-    </div>
+    <div class="brands" id="brands"></div>
   </section>
 
   <!-- ========== SAVETI ========== -->
@@ -647,6 +640,7 @@
 <div class="overlay" id="overlay"></div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="data/products.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

@@ -11,5 +11,17 @@ Otvori `index.html` u browseru — nije potreban server ni build.
 - `js/main.js` — interakcije: korpa (localStorage), lista želja, poređenje, pretraga sa predlozima, tabovi, slajder, odbrojavanje
 - `assets/img/` — logo, wordmark, favicon
 
+## Proizvodi (Uspon XML)
+Proizvodi, slike i cene dolaze iz Uspon partner XML feeda:
+
+```
+python -P tools/uspon_import.py                 # URL iz USPON_FEED_URL ili tools/uspon.local.txt
+python -P tools/uspon_import.py --feed feed.xml  # ili lokalni fajl
+```
+
+Skripta pravi `data/products.js` i skida slike u `assets/products/`.
+Maloprodajna cena = b2b cena + PDV + marža (podešava se u `MARZA` u skripti), zaokruženo naviše na ...90.
+URL feeda sa lozinkom **ne ide u repo** (`tools/uspon.local.txt` je u `.gitignore`), a B2B cene se ne upisuju u izlaz.
+
 ## Napomena
-Proizvodi, cene, telefon i adresa su **demo podaci**. Slike proizvoda su privremene line-art ilustracije u stilu logoa i biće zamenjene pravim fotografijama.
+Telefon, adresa i marketinške ponude (zamena staro za novo, rate, garancija) su još demo tekst.

@@ -1,137 +1,117 @@
-/* Tehno Štek — interakcije za HTML pregled (demo podaci) */
+/* Tehno Štek — interakcije. Proizvodi dolaze iz data/products.js (Uspon XML, tools/uspon_import.py) */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const rsd = n => n.toLocaleString('sr-RS').replace(/,/g, '.') + ' RSD';
-  const fmt = n => n.toLocaleString('sr-RS').replace(/,/g, '.');
+  const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const rsd = n => fmt(n) + ' RSD';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  /* ---------- Demo podaci ---------- */
-  const CATS = [
-    { art: 'washer', name: 'Veš mašine', n: 214 },
-    { art: 'fridge', name: 'Frižideri i zamrzivači', n: 186 },
-    { art: 'stove', name: 'Šporeti i rerne', n: 142 },
-    { art: 'dish', name: 'Sudomašine', n: 78 },
-    { art: 'ac', name: 'Klima uređaji', n: 96 },
-    { art: 'tv', name: 'Televizori', n: 163 },
-    { art: 'blender', name: 'Mali kućni aparati', n: 540 },
-    { art: 'vacuum', name: 'Usisivači', n: 121 },
-  ];
+  const DATA = window.TS_DATA || { cats: {}, products: [] };
+  const PRODUCTS = DATA.products;
+  const byId = id => PRODUCTS.find(p => p.id === String(id));
+  const GROUP_ORDER = ['Mašine za pranje veša', 'Pranje i sušenje veša', 'Mašine za sušenje veša'];
+  const inCat = cat => PRODUCTS.filter(p => p.cat === cat)
+    .sort((a, b) => (GROUP_ORDER.indexOf(a.group) + 1 || 9) - (GROUP_ORDER.indexOf(b.group) + 1 || 9));
+  const months = price => price >= 40000 ? 24 : 12;
+  const rateText = p => `ili <b>${months(p.price)} × ${fmt(Math.ceil(p.price / months(p.price)))} RSD</b>`;
 
-  const PRODUCTS = [
-    { id: 1, art: 'washer', brand: 'Bosch', name: 'Veš mašina Serie 4, 9 kg, 1400 obr/min', specs: '9 kg · 1400 obr/min · parni program', price: 52999, old: 69999, energy: 'A', rating: 4.8, reviews: 126, tabs: ['top', 'sale'], stock: 'ok' },
-    { id: 2, art: 'fridge', brand: 'Gorenje', name: 'Kombinovani frižider NoFrost Plus, 361 L', specs: '185 cm · NoFrost · inox', price: 54999, old: 74999, energy: 'C', rating: 4.6, reviews: 88, tabs: ['top', 'sale'], stock: 'ok' },
-    { id: 3, art: 'tv', brand: 'Samsung', name: 'QLED televizor 55" 4K Smart', specs: '55" · 4K UHD · 120 Hz', price: 79999, old: 94999, energy: 'E', rating: 4.7, reviews: 203, tabs: ['top'], stock: 'ok', gift: 'Nosač gratis' },
-    { id: 4, art: 'dish', brand: 'Beko', name: 'Samostojeća sudomašina 60 cm, 14 kompleta', specs: '14 kompleta · 8 programa · 46 dB', price: 44999, old: null, energy: 'C', rating: 4.5, reviews: 54, tabs: ['top', 'new'], stock: 'ok' },
-    { id: 5, art: 'ac', brand: 'Midea', name: 'Inverter klima 12000 BTU sa WiFi kontrolom', specs: '12000 BTU · A++ hlađenje · WiFi', price: 46999, old: 54999, energy: 'A', rating: 4.4, reviews: 71, tabs: ['top'], stock: 'low', gift: 'Montaža uključena' },
-    { id: 6, art: 'stove', brand: 'Gorenje', name: 'Električni šporet sa staklokeramičkom pločom', specs: '4 zone · 71 L rerna · ventilator', price: 39999, old: 47999, energy: 'A', rating: 4.6, reviews: 98, tabs: ['top', 'sale'], stock: 'ok' },
-    { id: 7, art: 'vacuum', brand: 'Philips', name: 'Robot usisivač sa funkcijom brisanja', specs: 'LiDAR navigacija · 150 min rada', price: 27999, old: 39999, energy: null, rating: 4.3, reviews: 45, tabs: ['new', 'sale'], stock: 'ok' },
-    { id: 8, art: 'coffee', brand: 'Philips', name: 'Automatski espresso aparat sa mlinom', specs: '15 bar · keramički mlin · mleko', price: 54999, old: 79999, energy: null, rating: 4.9, reviews: 167, tabs: ['top', 'sale'], stock: 'low' },
-    { id: 9, art: 'dryer', brand: 'Bosch', name: 'Mašina za sušenje veša sa toplotnom pumpom, 8 kg', specs: '8 kg · toplotna pumpa · senzor', price: 69999, old: null, energy: 'A', rating: 4.7, reviews: 39, tabs: ['new'], stock: 'ok', isNew: true },
-    { id: 10, art: 'micro', brand: 'Tesla', name: 'Mikrotalasna rerna 23 L sa grilom', specs: '23 L · 800 W · grill', price: 9999, old: 12999, energy: null, rating: 4.2, reviews: 61, tabs: ['new', 'sale'], stock: 'ok' },
-    { id: 11, art: 'hood', brand: 'Electrolux', name: 'Zidni aspirator 60 cm, LED osvetljenje', specs: '60 cm · 600 m³/h · touch', price: 24999, old: null, energy: 'B', rating: 4.5, reviews: 22, tabs: ['new'], stock: 'ok', isNew: true },
-    { id: 12, art: 'heater', brand: 'Vox', name: 'Uljani radijator 11 rebara, 2500 W', specs: '2500 W · 3 nivoa · termostat', price: 8499, old: 11999, energy: null, rating: 4.4, reviews: 140, tabs: ['new', 'sale'], stock: 'low' },
-    { id: 13, art: 'washer', brand: 'Candy', name: 'Uska veš mašina 7 kg, dubina 45 cm', specs: '7 kg · 1200 obr/min · 45 cm', price: 32999, old: 41999, energy: 'B', rating: 4.1, reviews: 77, tabs: ['top', 'sale'], stock: 'ok' },
-    { id: 14, art: 'blender', brand: 'Tesla', name: 'Stoni blender 1,5 L, 1000 W', specs: '1000 W · staklena posuda · 6 brzina', price: 5999, old: 7999, energy: null, rating: 4.3, reviews: 58, tabs: ['new'], stock: 'ok', isNew: true },
-    { id: 15, art: 'fridge', brand: 'Bosch', name: 'Ugradni kombinovani frižider, 177 cm', specs: '267 L · LowFrost · klizni šarnir', price: 84999, old: null, energy: 'E', rating: 4.6, reviews: 12, tabs: ['new'], stock: 'ok', isNew: true },
-  ];
-
-  const TV_ROW = [
-    { id: 21, art: 'tv', brand: 'LG', name: 'OLED televizor 65" 4K, 120 Hz', specs: '65" · OLED · webOS', price: 169999, old: 199999, energy: 'F', rating: 4.9, reviews: 64, stock: 'ok', gift: 'Nosač gratis' },
-    { id: 22, art: 'tv', brand: 'Vox', name: 'Smart televizor 43" Full HD', specs: '43" · Full HD · Android TV', price: 26999, old: 32999, energy: 'E', rating: 4.2, reviews: 190, stock: 'ok' },
-    { id: 23, art: 'sound', brand: 'Samsung', name: 'Soundbar 3.1 sa bežičnim subwooferom', specs: '340 W · Dolby Audio · Bluetooth', price: 29999, old: 37999, energy: null, rating: 4.6, reviews: 51, stock: 'ok' },
-    { id: 24, art: 'tv', brand: 'Tesla', name: 'QLED televizor 50" 4K Google TV', specs: '50" · QLED · Google TV', price: 42999, old: null, energy: 'F', rating: 4.4, reviews: 83, stock: 'low', isNew: true },
-    { id: 25, art: 'laptop', brand: 'Samsung', name: 'Monitor 32" za rad i zabavu, Smart', specs: '32" · 4K · USB-C', price: 49999, old: 59999, energy: 'G', rating: 4.5, reviews: 19, stock: 'ok' },
-    { id: 26, art: 'tv', brand: 'Philips', name: 'Ambilight televizor 55" 4K', specs: '55" · Ambilight · 4K', price: 74999, old: 89999, energy: 'F', rating: 4.7, reviews: 72, stock: 'ok', gift: 'Nosač gratis' },
-  ];
-
-  const DEAL = { id: 99, art: 'fridge', brand: 'Gorenje', name: 'Kombinovani frižider NoFrost, 361 L, inox', price: 54999 };
-  const ALL = [...PRODUCTS, ...TV_ROW, DEAL];
-  const byId = id => ALL.find(p => p.id === +id);
-
-  /* ---------- Render ---------- */
-  const art = (name, cls = 'art') => `<svg class="${cls}"><use href="#art-${name}"/></svg>`;
-  const stars = r => {
-    let s = '';
-    for (let i = 1; i <= 5; i++) s += `<svg class="${i <= Math.round(r) ? '' : 'off'}"><use href="#i-star"/></svg>`;
-    return s;
+  /* ---------- Stanje (localStorage), čisti stavke kojih više nema u katalogu ---------- */
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem('ts2_' + k)) ?? d; } catch { return d; } };
+  const state = {
+    cart: Object.fromEntries(Object.entries(load('cart', {})).filter(([id]) => byId(id))),
+    wish: new Set(load('wish', []).filter(byId)),
+    cmp: new Set(load('cmp', []).filter(byId)),
+  };
+  const save = () => {
+    localStorage.setItem('ts2_cart', JSON.stringify(state.cart));
+    localStorage.setItem('ts2_wish', JSON.stringify([...state.wish]));
+    localStorage.setItem('ts2_cmp', JSON.stringify([...state.cmp]));
   };
 
+  /* ---------- Kartica proizvoda ---------- */
+  const energy = e => e ? `<span class="energy energy--${e[0]}" title="Energetska klasa ${esc(e)}">${esc(e)}</span>` : '';
   function card(p) {
-    const disc = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
-    const months = p.price >= 40000 ? 24 : 12;
     return `
-    <article class="card" data-id="${p.id}">
+    <article class="card" data-id="${esc(p.id)}">
       <div class="card__media">
-        ${art(p.art)}
-        <div class="card__badges">
-          ${disc ? `<span class="disc">-${disc}%</span>` : ''}
-          ${p.isNew ? '<span class="tag">Novo</span>' : ''}
-          ${p.gift ? `<span class="tag tag--gift">${p.gift}</span>` : ''}
-        </div>
+        <img src="${esc(p.img)}" alt="${esc(p.full)}" loading="lazy">
+        <div class="card__badges">${p.promo ? '<span class="disc">Akcija</span>' : ''}</div>
         <div class="card__tools">
-          <button class="tool tool--wish ${state.wish.has(p.id) ? 'is-on' : ''}" data-wish="${p.id}" aria-label="Lista želja"><svg><use href="#i-heart"/></svg></button>
-          <button class="tool tool--cmp ${state.cmp.has(p.id) ? 'is-on' : ''}" data-cmp="${p.id}" aria-label="Uporedi"><svg><use href="#i-compare"/></svg></button>
+          <button class="tool tool--wish ${state.wish.has(p.id) ? 'is-on' : ''}" data-wish="${esc(p.id)}" aria-label="Lista želja"><svg><use href="#i-heart"/></svg></button>
+          <button class="tool tool--cmp ${state.cmp.has(p.id) ? 'is-on' : ''}" data-cmp="${esc(p.id)}" aria-label="Uporedi"><svg><use href="#i-compare"/></svg></button>
         </div>
       </div>
       <div class="card__body">
-        <div class="card__top">
-          <span class="brandname">${p.brand}</span>
-          ${p.energy ? `<span class="energy energy--${p.energy}" title="Energetska klasa ${p.energy}">${p.energy}</span>` : ''}
-        </div>
-        <h3 class="card__name"><a href="#">${p.name}</a></h3>
-        <div class="card__specs">${p.specs}</div>
-        <div class="rating"><span class="stars">${stars(p.rating)}</span> ${p.rating.toFixed(1)} (${p.reviews})</div>
-        <div class="price ${p.old ? 'price--sale' : ''}">
-          <s>${p.old ? rsd(p.old) : ''}</s>
+        <div class="card__top"><span class="brandname">${esc(p.brand)}</span>${energy(p.energy)}</div>
+        <h3 class="card__name" title="${esc(p.full)}"><a href="#">${esc(p.name)}</a></h3>
+        <div class="card__specs">${p.specs.map(esc).join(' · ') || '&nbsp;'}</div>
+        <div class="price">
           <b>${fmt(p.price)} <i>RSD</i></b>
-          <span class="rate">ili <b>${months} × ${fmt(Math.ceil(p.price / months))} RSD</b></span>
+          <span class="rate">${rateText(p)}</span>
         </div>
-        <span class="avail ${p.stock === 'low' ? 'avail--low' : ''}">${p.stock === 'low' ? 'Poslednji komadi' : 'Na stanju<span class="hide-sm"> · isporuka 1–3 dana</span>'}</span>
+        <span class="avail ${p.stock === 'low' ? 'avail--low' : ''}">${p.stock === 'low' ? '<span>Mali broj komada</span>' : '<span>Na stanju<span class="hide-sm"> · isporuka 1–3 dana</span></span>'}</span>
         <div class="card__foot">
-          <button class="btn btn--dark" data-add="${p.id}"><svg><use href="#i-cart"/></svg><span>U korpu</span></button>
+          <button class="btn btn--dark" data-add="${esc(p.id)}"><svg><use href="#i-cart"/></svg><span>U korpu</span></button>
         </div>
       </div>
     </article>`;
   }
+  const art = name => `<svg class="art"><use href="#art-${name}"/></svg>`;
 
-  $('#cats').innerHTML = CATS.map(c => `
-    <a href="#" class="cat">
-      <span class="cat__hex"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><use href="#i-hex"/></svg>${art(c.art)}</span>
-      <b>${c.name}</b><small>${c.n} proizvoda</small>
-    </a>`).join('');
+  /* ---------- Kategorije (heksagoni) ---------- */
+  const HOME_CATS = ['ves', 'frizideri', 'sporeti', 'sudomasine', 'klime', 'tv', 'mali', 'usisivaci'];
+  $('#cats').innerHTML = HOME_CATS.filter(k => DATA.cats[k]).map(k => {
+    const c = DATA.cats[k];
+    return `<a href="#" class="cat">
+      <span class="cat__hex"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><use href="#i-hex"/></svg>${art(c.icon)}</span>
+      <b>${esc(c.label)}</b><small>${c.count} na stanju</small>
+    </a>`;
+  }).join('');
 
-  /* ---------- Stanje (localStorage) ---------- */
-  const load = (k, d) => { try { return JSON.parse(localStorage.getItem('ts_' + k)) ?? d; } catch { return d; } };
-  const state = {
-    cart: load('cart', {}),               // { id: qty }
-    wish: new Set(load('wish', [])),
-    cmp: new Set(load('cmp', [])),
-  };
-  const save = () => {
-    localStorage.setItem('ts_cart', JSON.stringify(state.cart));
-    localStorage.setItem('ts_wish', JSON.stringify([...state.wish]));
-    localStorage.setItem('ts_cmp', JSON.stringify([...state.cmp]));
-  };
+  /* ---------- Hero cene iz kataloga ---------- */
+  $$('[data-min]').forEach(el => { const c = DATA.cats[el.dataset.min]; if (c?.min) el.textContent = fmt(c.min); });
+  $$('[data-rate]').forEach(el => { const c = DATA.cats[el.dataset.rate]; if (c?.min) el.textContent = fmt(Math.ceil(c.min / months(c.min))); });
 
+  /* ---------- Tabovi + red televizora ---------- */
   const grid = $('#gridFeatured');
-  const renderTab = tab => { grid.innerHTML = PRODUCTS.filter(p => p.tabs.includes(tab)).slice(0, 8).map(card).join(''); };
-  renderTab('top');
-  $('#rowTv').innerHTML = TV_ROW.map(card).join('');
-
-  /* ---------- Tabovi ---------- */
+  const renderTab = cat => { grid.innerHTML = inCat(cat).slice(0, 8).map(card).join(''); };
+  renderTab('ves');
   $('#tabs').addEventListener('click', e => {
     const b = e.target.closest('.tab'); if (!b || b.classList.contains('is-active')) return;
     $$('.tab').forEach(t => t.classList.toggle('is-active', t === b));
     grid.classList.add('is-switching');
     setTimeout(() => { renderTab(b.dataset.tab); grid.classList.remove('is-switching'); }, 220);
   });
+  $('#rowTv').innerHTML = inCat('tv').slice(0, 12).map(card).join('');
+
+  /* ---------- Brendovi (najzastupljeniji u katalogu) ---------- */
+  const brandCount = {};
+  PRODUCTS.forEach(p => { if (p.brand) brandCount[p.brand] = (brandCount[p.brand] || 0) + 1; });
+  $('#brands').innerHTML = Object.entries(brandCount).sort((a, b) => b[1] - a[1]).slice(0, 12)
+    .map(([b]) => `<a href="#">${esc(b)}</a>`).join('');
+
+  /* ---------- Dnevni štek: menja se svakog dana (bez izmišljenih popusta) ---------- */
+  const dealPool = PRODUCTS.filter(p => ['ves', 'frizideri', 'sudomasine', 'tv', 'klime'].includes(p.cat) && p.stock === 'ok' && p.specs.length);
+  const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+  const DEAL = dealPool[day % dealPool.length];
+  if (DEAL) {
+    $('#dealImg').src = DEAL.img; $('#dealImg').alt = DEAL.full;
+    $('#dealBrand').textContent = DEAL.brand;
+    $('#dealName').textContent = DEAL.name;
+    $('#dealSpecs').innerHTML = DEAL.specs.map(s => `<li>${esc(s)}</li>`).join('') +
+      (DEAL.energy ? `<li>Energetska klasa ${energy(DEAL.energy)}</li>` : '');
+    $('#dealPrice').textContent = fmt(DEAL.price);
+    $('#dealRate').innerHTML = rateText(DEAL);
+    $('#dealStock').innerHTML = '<span class="avail">Na stanju · isporuka 1–3 dana</span>';
+    $('#dealAdd').dataset.add = DEAL.id;
+  } else $('#stek').hidden = true;
 
   /* ---------- Korpa ---------- */
   const FREE = 10000;
   function updateCounters() {
     const items = Object.entries(state.cart);
     const count = items.reduce((s, [, q]) => s + q, 0);
-    const total = items.reduce((s, [id, q]) => s + (byId(id)?.price || 0) * q, 0);
+    const total = items.reduce((s, [id, q]) => s + byId(id).price * q, 0);
     $('#cartCount').textContent = count;
     $('#cartTotal').textContent = rsd(total);
     $('#cartHeadCount').textContent = `(${count})`;
@@ -147,13 +127,13 @@
     $('#cartList').innerHTML = items.length ? items.map(([id, q]) => {
       const p = byId(id);
       return `<div class="cart-item">
-        <div class="cart-item__img">${art(p.art)}</div>
+        <div class="cart-item__img"><img src="${esc(p.img)}" alt=""></div>
         <div>
-          <div class="cart-item__name">${p.brand} ${p.name}</div>
+          <div class="cart-item__name">${esc(p.name)}</div>
           <div class="cart-item__price">${rsd(p.price * q)}</div>
-          <div class="qty"><button data-qty="${id}" data-d="-1" aria-label="Manje">−</button><span>${q}</span><button data-qty="${id}" data-d="1" aria-label="Više">+</button></div>
+          <div class="qty"><button data-qty="${esc(id)}" data-d="-1" aria-label="Manje">−</button><span>${q}</span><button data-qty="${esc(id)}" data-d="1" aria-label="Više">+</button></div>
         </div>
-        <button class="cart-item__rm" data-rm="${id}" aria-label="Ukloni"><svg><use href="#i-close"/></svg></button>
+        <button class="cart-item__rm" data-rm="${esc(id)}" aria-label="Ukloni"><svg><use href="#i-close"/></svg></button>
       </div>`;
     }).join('') : `<div class="cart-empty"><svg><use href="#i-cart"/></svg><p>Korpa je prazna.<br>Pogledajte današnji štek!</p></div>`;
   }
@@ -163,32 +143,30 @@
     const p = byId(id); if (!p) return;
     state.cart[p.id] = (state.cart[p.id] || 0) + 1;
     save(); updateCounters(); bump($('#cartCount'));
-    toast(`Dodato u korpu: ${p.brand} ${p.name}`);
-    if (btn) {
+    toast(`Dodato u korpu: ${p.name}`);
+    if (btn && btn.closest('.card')) {
       const html = btn.innerHTML;
       btn.classList.add('is-added'); btn.innerHTML = '<span style="display:inline">✓ Dodato</span>';
       setTimeout(() => { btn.classList.remove('is-added'); btn.innerHTML = html; }, 1400);
     }
   }
 
+  const toggleIn = (set, id, sel, onMsg, offMsg, counter) => {
+    set.has(id) ? set.delete(id) : set.add(id);
+    $$(`[${sel}="${CSS.escape(id)}"]`).forEach(b => b.classList.toggle('is-on', set.has(id)));
+    toast(set.has(id) ? onMsg : offMsg);
+    save(); updateCounters(); bump($(counter));
+  };
+
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-add],[data-wish],[data-cmp],[data-qty],[data-rm],[data-scroll]');
     if (!t) return;
-    if (t.dataset.add) addToCart(t.dataset.add === 'deal' ? DEAL.id : t.dataset.add, t);
-    if (t.dataset.wish) {
-      const id = +t.dataset.wish;
-      state.wish.has(id) ? state.wish.delete(id) : state.wish.add(id);
-      $$(`[data-wish="${id}"]`).forEach(b => b.classList.toggle('is-on', state.wish.has(id)));
-      toast(state.wish.has(id) ? 'Sačuvano u listi želja' : 'Uklonjeno iz liste želja');
-      save(); updateCounters(); bump($('#wishCount'));
-    }
+    if (t.dataset.add) addToCart(t.dataset.add, t);
+    if (t.dataset.wish) toggleIn(state.wish, t.dataset.wish, 'data-wish', 'Sačuvano u listi želja', 'Uklonjeno iz liste želja', '#wishCount');
     if (t.dataset.cmp) {
-      const id = +t.dataset.cmp;
+      const id = t.dataset.cmp;
       if (!state.cmp.has(id) && state.cmp.size >= 4) return toast('Možete uporediti najviše 4 proizvoda');
-      state.cmp.has(id) ? state.cmp.delete(id) : state.cmp.add(id);
-      $$(`[data-cmp="${id}"]`).forEach(b => b.classList.toggle('is-on', state.cmp.has(id)));
-      toast(state.cmp.has(id) ? `Dodato za poređenje (${state.cmp.size}/4)` : 'Uklonjeno iz poređenja');
-      save(); updateCounters(); bump($('#cmpCount'));
+      toggleIn(state.cmp, id, 'data-cmp', `Dodato za poređenje (${state.cmp.size + 1}/4)`, 'Uklonjeno iz poređenja', '#cmpCount');
     }
     if (t.dataset.qty) {
       const id = t.dataset.qty, q = (state.cart[id] || 0) + +t.dataset.d;
@@ -224,19 +202,21 @@
     clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('is-on'), 2400);
   }
 
-  /* ---------- Pretraga sa predlozima ---------- */
+  /* ---------- Pretraga sa predlozima (ceo katalog) ---------- */
   const input = $('#searchInput'), drop = $('#searchDrop');
-  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'dj');
-  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const norm = s => s.toLowerCase().replace(/đ/g, 'dj').normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const index = PRODUCTS.map(p => [p, norm(`${p.brand} ${p.full} ${DATA.cats[p.cat]?.label || ''} ${p.specs.join(' ')}`)]);
   input.addEventListener('input', () => {
     const q = input.value.trim();
     if (q.length < 2) return drop.classList.remove('is-open');
     const words = norm(q).split(/\s+/).filter(Boolean);
-    const res = [...PRODUCTS, ...TV_ROW].filter(p => { const h = norm(`${p.brand} ${p.name} ${p.specs}`); return words.every(w => h.includes(w)); }).slice(0, 5);
-    const hl = s => q.split(/\s+/).filter(Boolean).reduce((acc, w) => acc.replace(new RegExp(`(${esc(w)})`, 'ig'), '<mark>$1</mark>'), s);
-    drop.innerHTML = res.length
-      ? res.map(p => `<a href="#" class="sugg"><span class="sugg__img">${art(p.art)}</span><span class="sugg__name">${hl(p.brand + ' ' + p.name)}</span><span class="sugg__price">${rsd(p.price)}</span></a>`).join('') + `<a href="#" class="sugg__all">Prikaži sve rezultate za „${q.replace(/</g, '&lt;')}”</a>`
-      : `<div class="sugg__empty">Nema rezultata za „${q.replace(/</g, '&lt;')}”. Probajte „frižider”, „TV” ili „Bosch”.</div>`;
+    const all = index.filter(([, h]) => words.every(w => h.includes(w))).map(([p]) => p);
+    const hl = s => q.split(/\s+/).filter(Boolean).reduce((acc, w) => acc.replace(new RegExp(`(${reEsc(esc(w))})`, 'ig'), '<mark>$1</mark>'), esc(s));
+    drop.innerHTML = all.length
+      ? all.slice(0, 6).map(p => `<a href="#" class="sugg"><span class="sugg__img"><img src="${esc(p.img)}" alt=""></span><span class="sugg__name">${hl(p.name)}</span><span class="sugg__price">${rsd(p.price)}</span></a>`).join('')
+        + `<a href="#" class="sugg__all">Prikaži sve rezultate (${all.length}) za „${esc(q)}”</a>`
+      : `<div class="sugg__empty">Nema rezultata za „${esc(q)}”. Probajte „frižider”, „Samsung” ili „klima”.</div>`;
     drop.classList.add('is-open');
   });
   document.addEventListener('click', e => { if (!$('#search').contains(e.target)) drop.classList.remove('is-open'); });
@@ -263,23 +243,33 @@
   const pad = n => String(n).padStart(2, '0');
   const tick = () => {
     const now = new Date(), end = new Date(now); end.setHours(24, 0, 0, 0);
-    let d = Math.max(0, Math.floor((end - now) / 1000));
+    const d = Math.max(0, Math.floor((end - now) / 1000));
     $('[data-t="h"]').textContent = pad(Math.floor(d / 3600));
     $('[data-t="m"]').textContent = pad(Math.floor(d % 3600 / 60));
     $('[data-t="s"]').textContent = pad(d % 60);
   };
   tick(); setInterval(tick, 1000);
 
-  /* ---------- Vodič (finder) ---------- */
+  /* ---------- Vodič: filtrira prave veš mašine iz kataloga ---------- */
   const budget = $('#budget'), out = $('#budgetOut'), countEl = $('#finderCount');
+  const kg = p => { const m = (p.full + ' ' + p.specs.join(' ')).match(/(\d+(?:[.,]\d+)?)\s?kg/i); return m ? parseFloat(m[1].replace(',', '.')) : 0; };
+  const widthCm = p => { const m = p.full.match(/širina\s?(\d+)\s?cm/i); return m ? +m[1] : 60; };
+  let finderHits = [];
   const finderCalc = () => {
-    const people = +$('[data-q="people"] .is-on').dataset.v;
-    const width = $('[data-q="width"] .is-on').dataset.v;
+    const minKg = +$('[data-q="people"] .is-on').dataset.v;
+    const type = $('[data-q="width"] .is-on').dataset.v;
     const b = +budget.value;
     out.textContent = b >= 150000 ? 'bez ograničenja' : `do ${fmt(b)} RSD`;
-    let n = Math.round((b / 150000) * 52 * (width === 'std' ? 1 : width === 'slim' ? .45 : .3) * (people === 10 ? .6 : people === 6 ? .9 : 1)) + 2;
-    countEl.textContent = n;
-    $('#finderBtn').lastChild.textContent = n === 1 ? ' model' : ' modela';
+    finderHits = inCat('ves').filter(p => {
+      if (b < 150000 && p.price > b) return false;
+      const combo = /pranje i sušenje/i.test(p.group);
+      if (type === 'combo') return combo;
+      if (/sušenje veša/i.test(p.group) && !combo) return false;   // čiste sušilice ne ulaze
+      if (type === 'slim' && widthCm(p) > 45) return false;
+      return kg(p) >= minKg - 1;
+    });
+    countEl.textContent = finderHits.length;
+    $('#finderBtn').lastChild.textContent = finderHits.length === 1 ? ' model' : ' modela';
   };
   $('#finder').addEventListener('click', e => {
     const c = e.target.closest('.chip'); if (!c) return;
@@ -287,7 +277,13 @@
     finderCalc();
   });
   budget.addEventListener('input', finderCalc);
-  $('#finderBtn').addEventListener('click', () => toast(`Prikazujemo ${countEl.textContent} modela koji odgovaraju vašem izboru`));
+  $('#finderBtn').addEventListener('click', () => {
+    if (!finderHits.length) return toast('Nema modela za ove kriterijume — probajte veći budžet');
+    grid.innerHTML = finderHits.slice(0, 8).map(card).join('');
+    $$('.tab').forEach(t => t.classList.remove('is-active'));
+    grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    toast(`Prikazujemo ${finderHits.length} ${finderHits.length === 1 ? 'model' : 'modela'} za vaš izbor`);
+  });
   finderCalc();
 
   /* ---------- Newsletter ---------- */
